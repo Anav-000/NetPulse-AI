@@ -1,0 +1,63 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: netpulse-backend
+    restart: unless-stopped
+    environment:
+      APP_NAME: "NetPulse AI"
+      APP_VERSION: "0.1.0"
+      APP_ENV: "production"
+      LOG_LEVEL: "INFO"
+      CORS_ORIGINS: "http://127.0.0.1:${FRONTEND_PORT:-8080},http://localhost:${FRONTEND_PORT:-8080}"
+      SIMULATION_SEED: "${SIMULATION_SEED:-42}"
+      SIMULATION_TICK_INTERVAL_MS: "${SIMULATION_TICK_INTERVAL_MS:-1500}"
+      SIMULATION_AUTO_START: "${SIMULATION_AUTO_START:-true}"
+      DATABASE_URL: "sqlite:////app/data/netpulse.db"
+      TELEMETRY_RETENTION_TICKS: "${TELEMETRY_RETENTION_TICKS:-200}"
+      MAX_RETAINED_RUNS: "${MAX_RETAINED_RUNS:-0}"
+      ML_MODEL_PATH: "/app/artifacts/isolation_forest_bundle.joblib"
+      ML_EVAL_JSON_PATH: "/app/artifacts/ml_evaluation.json"
+    ports:
+      # Local-only host binding (no multi-user authentication in synthetic MVP)
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - netpulse_sqlite_data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    networks:
+      - netpulse_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: netpulse-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      # Local-only host binding
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
+    networks:
+      - netpulse_net
+
+volumes:
+  netpulse_sqlite_data:
+    name: netpulse_sqlite_data
+
+networks:
+  netpulse_net:
+    driver: bridge

@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dark enterprise NOC surfaces */
+  --color-canvas: #090d14;
+  --color-surface: #0f1623;
+  --color-surface-elevated: #151e2e;
+  --color-border-subtle: #223047;
+  --color-border-strong: #324461;
+
+  /* Typography */
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+
+  /* Restrained telecom crimson accent (generic, no carrier branding) */
+  --color-accent: #dc2626;
+  --color-accent-hover: #b91c1c;
+  --color-accent-soft: rgba(220, 38, 38, 0.14);
+
+  /* Semantic status tokens */
+  --color-status-healthy: #10b981;
+  --color-status-degraded: #f59e0b;
+  --color-status-congested: #f97316;
+  --color-status-outage: #ef4444;
+  --color-status-info: #38bdf8;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,1216 @@
+{
+  "generated_at_utc": "2026-12-19T15:33:47.645851+00:00",
+  "disclaimer": "All metrics are measured on synthetic NetPulse AI digital-twin episodes and MUST NOT be interpreted as real-world telecom accuracy.",
+  "splits": {
+    "train": {
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ],
+      "ticks_per_episode": 144,
+      "sample_stride": 2,
+      "total_samples": 25920,
+      "active_samples": 25920,
+      "positive_samples": 0,
+      "negative_samples": 25920
+    },
+    "validation": {
+      "seeds": [
+        201,
+        202,
+        203
+      ],
+      "ticks_per_episode": 180,
+      "sample_stride": 1,
+      "total_samples": 16200,
+      "active_samples": 16053,
+      "outage_samples": 147,
+      "positive_samples": 428,
+      "negative_samples": 15772,
+      "active_positive_samples": 281,
+      "active_negative_samples": 15772
+    },
+    "test": {
+      "seeds": [
+        301,
+        302,
+        303,
+        304,
+        305
+      ],
+      "ticks_per_episode": 180,
+      "sample_stride": 1,
+      "total_samples": 27000,
+      "active_samples": 26757,
+      "outage_samples": 243,
+      "positive_samples": 722,
+      "negative_samples": 26278,
+      "active_positive_samples": 479,
+      "active_negative_samples": 26278
+    }
+  },
+  "feature_schema": {
+    "selected_features": [
+      "utilization",
+      "offered_load_ratio",
+      "latency_ms",
+      "packet_loss_pct",
+      "signal_strength_dbm",
+      "throughput_mbps",
+      "backhaul_utilization",
+      "neighbor_avg_latency_delta"
+    ],
+    "normalize_throughput": false,
+    "validation_ablation": {
+      "normalized_throughput_ratio": {
+        "validation_f1": 0.885299,
+        "validation_precision": 0.810651,
+        "validation_recall": 0.975089,
+        "validation_fpr": 0.004058,
+        "threshold": 0.046516
+      },
+      "raw_throughput_mbps": {
+        "validation_f1": 0.897479,
+        "validation_precision": 0.850318,
+        "validation_recall": 0.950178,
+        "validation_fpr": 0.00298,
+        "threshold": 0.054352
+      },
+      "selected_schema": "raw_throughput_mbps"
+    }
+  },
+  "model": {
+    "algorithm": "StandardScaler + IsolationForest",
+    "params": {
+      "n_estimators": 200,
+      "max_samples": "auto",
+      "contamination": 0.01,
+      "random_state": 42
+    },
+    "score_direction": "higher_is_more_anomalous (-decision_function)",
+    "calibration": {
+      "threshold": 0.054352,
+      "validation_f1": 0.897479,
+      "validation_precision": 0.850318,
+      "validation_recall": 0.950178,
+      "validation_fpr": 0.00298,
+      "max_fpr_constraint": 0.03,
+      "constraint_satisfied": true,
+      "candidates_evaluated": 200
+    },
+    "dataset_generation_ms": 3217.17,
+    "training_time_ms": 742.1
+  },
+  "baseline_thresholds": {
+    "max_utilization": 0.85,
+    "max_offered_load_ratio": 0.88,
+    "max_latency_ms": 55.0,
+    "max_packet_loss_pct": 1.8,
+    "min_signal_strength_dbm": -94.0,
+    "max_backhaul_utilization": 0.85
+  },
+  "validation_evaluation": {
+    "split_name": "validation",
+    "seeds": [
+      201,
+      202,
+      203
+    ],
+    "dataset_summary": {
+      "total_samples": 16200,
+      "active_samples": 16053,
+      "outage_samples": 147,
+      "positive_samples": 428,
+      "negative_samples": 15772,
+      "positive_rate": 0.0264,
+      "active_positive_samples": 281,
+      "active_negative_samples": 15772,
+      "active_positive_rate": 0.0175
+    },
+    "end_to_end": {
+      "isolation_forest_hybrid": {
+        "total_samples": 16200,
+        "positive_samples": 428,
+        "negative_samples": 15772,
+        "accuracy": 0.9962,
+        "precision": 0.898,
+        "recall": 0.9673,
+        "f1_score": 0.9314,
+        "false_positive_rate": 0.003,
+        "specificity": 0.997,
+        "confusion_matrix": [
+          [
+            15725,
+            47
+          ],
+          [
+            14,
+            414
+          ]
+        ],
+        "tn": 15725,
+        "fp": 47,
+        "fn": 14,
+        "tp": 414,
+        "roc_auc": null,
+        "pr_auc": null,
+        "inference_time_ms": 247.243,
+        "inference_ms_per_1k_rows": 15.262
+      },
+      "threshold_baseline": {
+        "total_samples": 16200,
+        "positive_samples": 428,
+        "negative_samples": 15772,
+        "accuracy": 0.9953,
+        "precision": 0.8577,
+        "recall": 0.986,
+        "f1_score": 0.9174,
+        "false_positive_rate": 0.0044,
+        "specificity": 0.9956,
+        "confusion_matrix": [
+          [
+            15702,
+            70
+          ],
+          [
+            6,
+            422
+          ]
+        ],
+        "tn": 15702,
+        "fp": 70,
+        "fn": 6,
+        "tp": 422,
+        "roc_auc": null,
+        "pr_auc": null,
+        "inference_time_ms": 14.04,
+        "inference_ms_per_1k_rows": 0.867
+      }
+    },
+    "active_towers_only": {
+      "isolation_forest": {
+        "total_samples": 16053,
+        "positive_samples": 281,
+        "negative_samples": 15772,
+        "accuracy": 0.9962,
+        "precision": 0.8503,
+        "recall": 0.9502,
+        "f1_score": 0.8975,
+        "false_positive_rate": 0.003,
+        "specificity": 0.997,
+        "confusion_matrix": [
+          [
+            15725,
+            47
+          ],
+          [
+            14,
+            267
+          ]
+        ],
+        "tn": 15725,
+        "fp": 47,
+        "fn": 14,
+        "tp": 267,
+        "roc_auc": 0.9987,
+        "pr_auc": 0.9111,
+        "inference_time_ms": 247.243,
+        "inference_ms_per_1k_rows": 15.402
+      },
+      "threshold_baseline": {
+        "total_samples": 16053,
+        "positive_samples": 281,
+        "negative_samples": 15772,
+        "accuracy": 0.9953,
+        "precision": 0.7971,
+        "recall": 0.9786,
+        "f1_score": 0.8786,
+        "false_positive_rate": 0.0044,
+        "specificity": 0.9956,
+        "confusion_matrix": [
+          [
+            15702,
+            70
+          ],
+          [
+            6,
+            275
+          ]
+        ],
+        "tn": 15702,
+        "fp": 70,
+        "fn": 6,
+        "tp": 275,
+        "roc_auc": 0.996,
+        "pr_auc": 0.9854,
+        "inference_time_ms": 14.04,
+        "inference_ms_per_1k_rows": 0.875
+      }
+    },
+    "per_scenario_recall": {
+      "isolation_forest_hybrid": {
+        "congestion": {
+          "samples": 104,
+          "detected": 101,
+          "recall": 0.9712
+        },
+        "tower_outage": {
+          "samples": 43,
+          "detected": 43,
+          "recall": 1.0
+        },
+        "traffic_spike": {
+          "samples": 44,
+          "detected": 44,
+          "recall": 1.0
+        },
+        "backhaul_degradation": {
+          "samples": 86,
+          "detected": 86,
+          "recall": 1.0
+        },
+        "signal_interference": {
+          "samples": 65,
+          "detected": 54,
+          "recall": 0.8308
+        },
+        "multi_tower_failure": {
+          "samples": 104,
+          "detected": 104,
+          "recall": 1.0
+        }
+      },
+      "threshold_baseline": {
+        "congestion": {
+          "samples": 104,
+          "detected": 98,
+          "recall": 0.9423
+        },
+        "tower_outage": {
+          "samples": 43,
+          "detected": 43,
+          "recall": 1.0
+        },
+        "traffic_spike": {
+          "samples": 44,
+          "detected": 44,
+          "recall": 1.0
+        },
+        "backhaul_degradation": {
+          "samples": 86,
+          "detected": 86,
+          "recall": 1.0
+        },
+        "signal_interference": {
+          "samples": 65,
+          "detected": 65,
+          "recall": 1.0
+        },
+        "multi_tower_failure": {
+          "samples": 104,
+          "detected": 104,
+          "recall": 1.0
+        }
+      }
+    },
+    "per_severity_active_recall": {
+      "isolation_forest": {
+        "low": {
+          "samples": 44,
+          "detected": 36,
+          "recall": 0.8182
+        },
+        "medium": {
+          "samples": 103,
+          "detected": 100,
+          "recall": 0.9709
+        },
+        "high": {
+          "samples": 134,
+          "detected": 131,
+          "recall": 0.9776
+        }
+      },
+      "threshold_baseline": {
+        "low": {
+          "samples": 44,
+          "detected": 44,
+          "recall": 1.0
+        },
+        "medium": {
+          "samples": 103,
+          "detected": 102,
+          "recall": 0.9903
+        },
+        "high": {
+          "samples": 134,
+          "detected": 129,
+          "recall": 0.9627
+        }
+      }
+    },
+    "per_episode": {
+      "isolation_forest_hybrid": [
+        {
+          "total_samples": 5400,
+          "positive_samples": 147,
+          "negative_samples": 5253,
+          "accuracy": 0.9978,
+          "precision": 0.9299,
+          "recall": 0.9932,
+          "f1_score": 0.9605,
+          "false_positive_rate": 0.0021,
+          "specificity": 0.9979,
+          "confusion_matrix": [
+            [
+              5242,
+              11
+            ],
+            [
+              1,
+              146
+            ]
+          ],
+          "tn": 5242,
+          "fp": 11,
+          "fn": 1,
+          "tp": 146,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 201
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 141,
+          "negative_samples": 5259,
+          "accuracy": 0.9948,
+          "precision": 0.8599,
+          "recall": 0.9574,
+          "f1_score": 0.906,
+          "false_positive_rate": 0.0042,
+          "specificity": 0.9958,
+          "confusion_matrix": [
+            [
+              5237,
+              22
+            ],
+            [
+              6,
+              135
+            ]
+          ],
+          "tn": 5237,
+          "fp": 22,
+          "fn": 6,
+          "tp": 135,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 202
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 140,
+          "negative_samples": 5260,
+          "accuracy": 0.9961,
+          "precision": 0.9048,
+          "recall": 0.95,
+          "f1_score": 0.9268,
+          "false_positive_rate": 0.0027,
+          "specificity": 0.9973,
+          "confusion_matrix": [
+            [
+              5246,
+              14
+            ],
+            [
+              7,
+              133
+            ]
+          ],
+          "tn": 5246,
+          "fp": 14,
+          "fn": 7,
+          "tp": 133,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 203
+        }
+      ],
+      "threshold_baseline": [
+        {
+          "total_samples": 5400,
+          "positive_samples": 147,
+          "negative_samples": 5253,
+          "accuracy": 0.9978,
+          "precision": 0.9355,
+          "recall": 0.9864,
+          "f1_score": 0.9603,
+          "false_positive_rate": 0.0019,
+          "specificity": 0.9981,
+          "confusion_matrix": [
+            [
+              5243,
+              10
+            ],
+            [
+              2,
+              145
+            ]
+          ],
+          "tn": 5243,
+          "fp": 10,
+          "fn": 2,
+          "tp": 145,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 201
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 141,
+          "negative_samples": 5259,
+          "accuracy": 0.9933,
+          "precision": 0.807,
+          "recall": 0.9787,
+          "f1_score": 0.8846,
+          "false_positive_rate": 0.0063,
+          "specificity": 0.9937,
+          "confusion_matrix": [
+            [
+              5226,
+              33
+            ],
+            [
+              3,
+              138
+            ]
+          ],
+          "tn": 5226,
+          "fp": 33,
+          "fn": 3,
+          "tp": 138,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 202
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 140,
+          "negative_samples": 5260,
+          "accuracy": 0.9948,
+          "precision": 0.8373,
+          "recall": 0.9929,
+          "f1_score": 0.9085,
+          "false_positive_rate": 0.0051,
+          "specificity": 0.9949,
+          "confusion_matrix": [
+            [
+              5233,
+              27
+            ],
+            [
+              1,
+              139
+            ]
+          ],
+          "tn": 5233,
+          "fp": 27,
+          "fn": 1,
+          "tp": 139,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 203
+        }
+      ]
+    },
+    "false_positive_analysis": {
+      "isolation_forest": {
+        "active_normal_samples": 15772,
+        "active_false_positives": 47,
+        "active_fpr": 0.003,
+        "high_demand_normal_samples": 3148,
+        "high_demand_false_positives": 47,
+        "high_demand_fpr": 0.0149,
+        "heartbeat_false_positives": 0,
+        "by_zone": {
+          "core_cbd": {
+            "normal_samples": 3073,
+            "false_positives": 30,
+            "fpr": 0.0098
+          },
+          "dense_residential": {
+            "normal_samples": 3690,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "suburban_edge": {
+            "normal_samples": 2673,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "tech_corridor": {
+            "normal_samples": 3196,
+            "false_positives": 17,
+            "fpr": 0.0053
+          },
+          "transit_ring": {
+            "normal_samples": 3140,
+            "false_positives": 0,
+            "fpr": 0.0
+          }
+        }
+      },
+      "threshold_baseline": {
+        "active_normal_samples": 15772,
+        "active_false_positives": 70,
+        "active_fpr": 0.0044,
+        "high_demand_normal_samples": 3148,
+        "high_demand_false_positives": 70,
+        "high_demand_fpr": 0.0222,
+        "heartbeat_false_positives": 0,
+        "by_zone": {
+          "core_cbd": {
+            "normal_samples": 3073,
+            "false_positives": 50,
+            "fpr": 0.0163
+          },
+          "dense_residential": {
+            "normal_samples": 3690,
+            "false_positives": 1,
+            "fpr": 0.0003
+          },
+          "suburban_edge": {
+            "normal_samples": 2673,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "tech_corridor": {
+            "normal_samples": 3196,
+            "false_positives": 19,
+            "fpr": 0.0059
+          },
+          "transit_ring": {
+            "normal_samples": 3140,
+            "false_positives": 0,
+            "fpr": 0.0
+          }
+        }
+      }
+    }
+  },
+  "test_evaluation": {
+    "split_name": "test",
+    "seeds": [
+      301,
+      302,
+      303,
+      304,
+      305
+    ],
+    "dataset_summary": {
+      "total_samples": 27000,
+      "active_samples": 26757,
+      "outage_samples": 243,
+      "positive_samples": 722,
+      "negative_samples": 26278,
+      "positive_rate": 0.0267,
+      "active_positive_samples": 479,
+      "active_negative_samples": 26278,
+      "active_positive_rate": 0.0179
+    },
+    "end_to_end": {
+      "isolation_forest_hybrid": {
+        "total_samples": 27000,
+        "positive_samples": 722,
+        "negative_samples": 26278,
+        "accuracy": 0.9949,
+        "precision": 0.8542,
+        "recall": 0.9737,
+        "f1_score": 0.91,
+        "false_positive_rate": 0.0046,
+        "specificity": 0.9954,
+        "confusion_matrix": [
+          [
+            26158,
+            120
+          ],
+          [
+            19,
+            703
+          ]
+        ],
+        "tn": 26158,
+        "fp": 120,
+        "fn": 19,
+        "tp": 703,
+        "roc_auc": null,
+        "pr_auc": null,
+        "inference_time_ms": 380.768,
+        "inference_ms_per_1k_rows": 14.103
+      },
+      "threshold_baseline": {
+        "total_samples": 27000,
+        "positive_samples": 722,
+        "negative_samples": 26278,
+        "accuracy": 0.9946,
+        "precision": 0.8463,
+        "recall": 0.9765,
+        "f1_score": 0.9068,
+        "false_positive_rate": 0.0049,
+        "specificity": 0.9951,
+        "confusion_matrix": [
+          [
+            26150,
+            128
+          ],
+          [
+            17,
+            705
+          ]
+        ],
+        "tn": 26150,
+        "fp": 128,
+        "fn": 17,
+        "tp": 705,
+        "roc_auc": null,
+        "pr_auc": null,
+        "inference_time_ms": 22.443,
+        "inference_ms_per_1k_rows": 0.831
+      }
+    },
+    "active_towers_only": {
+      "isolation_forest": {
+        "total_samples": 26757,
+        "positive_samples": 479,
+        "negative_samples": 26278,
+        "accuracy": 0.9948,
+        "precision": 0.7931,
+        "recall": 0.9603,
+        "f1_score": 0.8687,
+        "false_positive_rate": 0.0046,
+        "specificity": 0.9954,
+        "confusion_matrix": [
+          [
+            26158,
+            120
+          ],
+          [
+            19,
+            460
+          ]
+        ],
+        "tn": 26158,
+        "fp": 120,
+        "fn": 19,
+        "tp": 460,
+        "roc_auc": 0.9983,
+        "pr_auc": 0.8778,
+        "inference_time_ms": 380.768,
+        "inference_ms_per_1k_rows": 14.231
+      },
+      "threshold_baseline": {
+        "total_samples": 26757,
+        "positive_samples": 479,
+        "negative_samples": 26278,
+        "accuracy": 0.9946,
+        "precision": 0.7831,
+        "recall": 0.9645,
+        "f1_score": 0.8644,
+        "false_positive_rate": 0.0049,
+        "specificity": 0.9951,
+        "confusion_matrix": [
+          [
+            26150,
+            128
+          ],
+          [
+            17,
+            462
+          ]
+        ],
+        "tn": 26150,
+        "fp": 128,
+        "fn": 17,
+        "tp": 462,
+        "roc_auc": 0.9959,
+        "pr_auc": 0.9764,
+        "inference_time_ms": 22.443,
+        "inference_ms_per_1k_rows": 0.839
+      }
+    },
+    "per_scenario_recall": {
+      "isolation_forest_hybrid": {
+        "congestion": {
+          "samples": 174,
+          "detected": 167,
+          "recall": 0.9598
+        },
+        "tower_outage": {
+          "samples": 77,
+          "detected": 77,
+          "recall": 1.0
+        },
+        "traffic_spike": {
+          "samples": 77,
+          "detected": 77,
+          "recall": 1.0
+        },
+        "backhaul_degradation": {
+          "samples": 150,
+          "detected": 150,
+          "recall": 1.0
+        },
+        "signal_interference": {
+          "samples": 111,
+          "detected": 99,
+          "recall": 0.8919
+        },
+        "multi_tower_failure": {
+          "samples": 166,
+          "detected": 166,
+          "recall": 1.0
+        }
+      },
+      "threshold_baseline": {
+        "congestion": {
+          "samples": 174,
+          "detected": 162,
+          "recall": 0.931
+        },
+        "tower_outage": {
+          "samples": 77,
+          "detected": 77,
+          "recall": 1.0
+        },
+        "traffic_spike": {
+          "samples": 77,
+          "detected": 72,
+          "recall": 0.9351
+        },
+        "backhaul_degradation": {
+          "samples": 150,
+          "detected": 150,
+          "recall": 1.0
+        },
+        "signal_interference": {
+          "samples": 111,
+          "detected": 111,
+          "recall": 1.0
+        },
+        "multi_tower_failure": {
+          "samples": 166,
+          "detected": 166,
+          "recall": 1.0
+        }
+      }
+    },
+    "per_severity_active_recall": {
+      "isolation_forest": {
+        "low": {
+          "samples": 156,
+          "detected": 145,
+          "recall": 0.9295
+        },
+        "medium": {
+          "samples": 218,
+          "detected": 212,
+          "recall": 0.9725
+        },
+        "high": {
+          "samples": 105,
+          "detected": 103,
+          "recall": 0.981
+        }
+      },
+      "threshold_baseline": {
+        "low": {
+          "samples": 156,
+          "detected": 150,
+          "recall": 0.9615
+        },
+        "medium": {
+          "samples": 218,
+          "detected": 210,
+          "recall": 0.9633
+        },
+        "high": {
+          "samples": 105,
+          "detected": 102,
+          "recall": 0.9714
+        }
+      }
+    },
+    "per_episode": {
+      "isolation_forest_hybrid": [
+        {
+          "total_samples": 5400,
+          "positive_samples": 138,
+          "negative_samples": 5262,
+          "accuracy": 0.9969,
+          "precision": 0.8954,
+          "recall": 0.9928,
+          "f1_score": 0.9416,
+          "false_positive_rate": 0.003,
+          "specificity": 0.997,
+          "confusion_matrix": [
+            [
+              5246,
+              16
+            ],
+            [
+              1,
+              137
+            ]
+          ],
+          "tn": 5246,
+          "fp": 16,
+          "fn": 1,
+          "tp": 137,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 301
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 130,
+          "negative_samples": 5270,
+          "accuracy": 0.9924,
+          "precision": 0.7799,
+          "recall": 0.9538,
+          "f1_score": 0.8581,
+          "false_positive_rate": 0.0066,
+          "specificity": 0.9934,
+          "confusion_matrix": [
+            [
+              5235,
+              35
+            ],
+            [
+              6,
+              124
+            ]
+          ],
+          "tn": 5235,
+          "fp": 35,
+          "fn": 6,
+          "tp": 124,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 302
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 164,
+          "negative_samples": 5236,
+          "accuracy": 0.9952,
+          "precision": 0.867,
+          "recall": 0.9939,
+          "f1_score": 0.9261,
+          "false_positive_rate": 0.0048,
+          "specificity": 0.9952,
+          "confusion_matrix": [
+            [
+              5211,
+              25
+            ],
+            [
+              1,
+              163
+            ]
+          ],
+          "tn": 5211,
+          "fp": 25,
+          "fn": 1,
+          "tp": 163,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 303
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 137,
+          "negative_samples": 5263,
+          "accuracy": 0.9956,
+          "precision": 0.8599,
+          "recall": 0.9854,
+          "f1_score": 0.9184,
+          "false_positive_rate": 0.0042,
+          "specificity": 0.9958,
+          "confusion_matrix": [
+            [
+              5241,
+              22
+            ],
+            [
+              2,
+              135
+            ]
+          ],
+          "tn": 5241,
+          "fp": 22,
+          "fn": 2,
+          "tp": 135,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 304
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 153,
+          "negative_samples": 5247,
+          "accuracy": 0.9943,
+          "precision": 0.8675,
+          "recall": 0.9412,
+          "f1_score": 0.9028,
+          "false_positive_rate": 0.0042,
+          "specificity": 0.9958,
+          "confusion_matrix": [
+            [
+              5225,
+              22
+            ],
+            [
+              9,
+              144
+            ]
+          ],
+          "tn": 5225,
+          "fp": 22,
+          "fn": 9,
+          "tp": 144,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 305
+        }
+      ],
+      "threshold_baseline": [
+        {
+          "total_samples": 5400,
+          "positive_samples": 138,
+          "negative_samples": 5262,
+          "accuracy": 0.9952,
+          "precision": 0.8636,
+          "recall": 0.9638,
+          "f1_score": 0.911,
+          "false_positive_rate": 0.004,
+          "specificity": 0.996,
+          "confusion_matrix": [
+            [
+              5241,
+              21
+            ],
+            [
+              5,
+              133
+            ]
+          ],
+          "tn": 5241,
+          "fp": 21,
+          "fn": 5,
+          "tp": 133,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 301
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 130,
+          "negative_samples": 5270,
+          "accuracy": 0.9931,
+          "precision": 0.7853,
+          "recall": 0.9846,
+          "f1_score": 0.8737,
+          "false_positive_rate": 0.0066,
+          "specificity": 0.9934,
+          "confusion_matrix": [
+            [
+              5235,
+              35
+            ],
+            [
+              2,
+              128
+            ]
+          ],
+          "tn": 5235,
+          "fp": 35,
+          "fn": 2,
+          "tp": 128,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 302
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 164,
+          "negative_samples": 5236,
+          "accuracy": 0.9952,
+          "precision": 0.875,
+          "recall": 0.9817,
+          "f1_score": 0.9253,
+          "false_positive_rate": 0.0044,
+          "specificity": 0.9956,
+          "confusion_matrix": [
+            [
+              5213,
+              23
+            ],
+            [
+              3,
+              161
+            ]
+          ],
+          "tn": 5213,
+          "fp": 23,
+          "fn": 3,
+          "tp": 161,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 303
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 137,
+          "negative_samples": 5263,
+          "accuracy": 0.9946,
+          "precision": 0.8418,
+          "recall": 0.9708,
+          "f1_score": 0.9017,
+          "false_positive_rate": 0.0048,
+          "specificity": 0.9952,
+          "confusion_matrix": [
+            [
+              5238,
+              25
+            ],
+            [
+              4,
+              133
+            ]
+          ],
+          "tn": 5238,
+          "fp": 25,
+          "fn": 4,
+          "tp": 133,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 304
+        },
+        {
+          "total_samples": 5400,
+          "positive_samples": 153,
+          "negative_samples": 5247,
+          "accuracy": 0.995,
+          "precision": 0.8621,
+          "recall": 0.9804,
+          "f1_score": 0.9174,
+          "false_positive_rate": 0.0046,
+          "specificity": 0.9954,
+          "confusion_matrix": [
+            [
+              5223,
+              24
+            ],
+            [
+              3,
+              150
+            ]
+          ],
+          "tn": 5223,
+          "fp": 24,
+          "fn": 3,
+          "tp": 150,
+          "roc_auc": null,
+          "pr_auc": null,
+          "episode_seed": 305
+        }
+      ]
+    },
+    "false_positive_analysis": {
+      "isolation_forest": {
+        "active_normal_samples": 26278,
+        "active_false_positives": 120,
+        "active_fpr": 0.0046,
+        "high_demand_normal_samples": 5621,
+        "high_demand_false_positives": 119,
+        "high_demand_fpr": 0.0212,
+        "heartbeat_false_positives": 0,
+        "by_zone": {
+          "core_cbd": {
+            "normal_samples": 5248,
+            "false_positives": 92,
+            "fpr": 0.0175
+          },
+          "dense_residential": {
+            "normal_samples": 6155,
+            "false_positives": 9,
+            "fpr": 0.0015
+          },
+          "suburban_edge": {
+            "normal_samples": 4433,
+            "false_positives": 1,
+            "fpr": 0.0002
+          },
+          "tech_corridor": {
+            "normal_samples": 5218,
+            "false_positives": 16,
+            "fpr": 0.0031
+          },
+          "transit_ring": {
+            "normal_samples": 5224,
+            "false_positives": 2,
+            "fpr": 0.0004
+          }
+        }
+      },
+      "threshold_baseline": {
+        "active_normal_samples": 26278,
+        "active_false_positives": 128,
+        "active_fpr": 0.0049,
+        "high_demand_normal_samples": 5621,
+        "high_demand_false_positives": 128,
+        "high_demand_fpr": 0.0228,
+        "heartbeat_false_positives": 0,
+        "by_zone": {
+          "core_cbd": {
+            "normal_samples": 5248,
+            "false_positives": 97,
+            "fpr": 0.0185
+          },
+          "dense_residential": {
+            "normal_samples": 6155,
+            "false_positives": 9,
+            "fpr": 0.0015
+          },
+          "suburban_edge": {
+            "normal_samples": 4433,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "tech_corridor": {
+            "normal_samples": 5218,
+            "false_positives": 19,
+            "fpr": 0.0036
+          },
+          "transit_ring": {
+            "normal_samples": 5224,
+            "false_positives": 3,
+            "fpr": 0.0006
+          }
+        }
+      }
+    }
+  },
+  "package_versions": {
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.10.0",
+    "joblib": "1.6.0"
+  }
+}
