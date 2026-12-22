@@ -1,206 +1,779 @@
-# NetPulse AI — Self-Healing Telecom Network Digital Twin
+<!-- PROJECT HEADER -->
+<div align="center">
 
-> **Disclaimer:** NetPulse AI is an **independent, 100% synthetic portfolio project** built for technical interview demonstration (targeted at **Bharti Airtel's Young Technical Leader – Digital** program). It is **not** an official Airtel product, uses **no** Airtel logos or trademarks, and does **not** connect to any real carrier infrastructure. All tower coordinates, telemetry streams, latencies, packet losses, throughput, customer counts, and impact indices are **synthetic model estimates**.
+<img src="frontend/public/favicon.svg" alt="NetPulse AI Logo" width="88" height="88" />
+
+# NetPulse AI
+
+### Intelligent Network Assurance & Self-Healing Telecom Digital Twin
+
+**Detect anomalies. Diagnose incidents. Optimize recovery. Restore connectivity.**
+
+A real-time telecom network simulation platform combining machine learning,
+explainable incident intelligence, and mathematical optimization to demonstrate
+intelligent network assurance and resilient service restoration.
+
+<br/>
+
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-HiGHS_MILP-8CAAE6?style=flat-square&logo=scipy&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-WAL-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![WebSocket](https://img.shields.io/badge/WebSocket-Real--Time-0891B2?style=flat-square)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+
+![Tests](https://img.shields.io/badge/Tests-63_Passed-10B981?style=flat-square)
+![Network](https://img.shields.io/badge/Network-30_Towers-2563EB?style=flat-square)
+![Benchmarks](https://img.shields.io/badge/Benchmarks-36_Recovery_Cases-7C3AED?style=flat-square)
+![Data](https://img.shields.io/badge/Data-Synthetic_Digital_Twin-F59E0B?style=flat-square)
+
+<br/>
+
+[Overview](#overview) •
+[Features](#core-capabilities) •
+[Architecture](#system-architecture) •
+[Benchmarks](#measured-results) •
+[Installation](#getting-started) •
+[Documentation](#documentation)
+
+<br/>
+
+<img src="docs/screenshots/overview.png" alt="NetPulse AI Network Operations Center Dashboard" width="100%" />
+
+<sub>Enterprise Network Operations Center — live telemetry, network topology and customer availability monitoring.</sub>
+
+</div>
 
 ---
 
 ## Overview
 
-Modern telecom networks serve millions of concurrent users across densely interconnected cell sites. Hardware outages, traffic surges, backhaul degradation, and RF interference cause immediate SLA degradation if operators rely solely on manual alerting and reactive ticketing.
+Telecommunication networks must maintain reliable connectivity despite
+hardware outages, traffic surges, network congestion, backhaul degradation,
+and signal interference.
 
-**NetPulse AI** implements a closed-loop **network assurance digital twin**:
+Traditional reactive monitoring can identify failures, but identifying
+an incident alone does not restore customer connectivity.
 
-```text
-Digital Twin (30 Towers) → Live Telemetry (WS) → ML Anomaly Detection (Isolation Forest + Heartbeat)
-    → Incident Intelligence (Probable Root Cause + Customer Impact)
-        → Self-Healing Optimizer (HiGHS Integer MILP vs Greedy) → Enterprise NOC Dashboard
+**NetPulse AI** addresses this problem through a closed-loop network
+assurance platform that simulates a telecom network, detects abnormal
+behavior, estimates customer impact, and generates optimized recovery
+plans before applying them to the digital twin.
+
+The system brings together three core engineering domains:
+
+- **Artificial Intelligence:** Machine learning-based anomaly detection.
+- **Network Engineering:** Telecom topology, telemetry, incident management,
+  and customer availability.
+- **Operations Research:** Capacity-constrained integer optimization for
+  intelligent traffic redistribution.
+
+> NetPulse AI is an independent research and engineering portfolio project.
+> All network infrastructure, telemetry, and customer impact data are synthetic.
+> It is not affiliated with any telecom operator and does not interact with
+> real carrier infrastructure.
+
+---
+
+## Project Highlights
+
+<div align="center">
+
+| Digital Twin | Machine Learning | Recovery Optimization | Verification |
+| :---: | :---: | :---: | :---: |
+| **30 Towers** | **91.00% F1** | **36 Benchmarks** | **63 Tests** |
+| Across 5 metro zones | Hybrid anomaly detector | 12 scenarios × 3 seeds | 48 backend + 15 frontend |
+| **6 Failure Types** | **0.9983 ROC-AUC** | **0 Capacity Violations** | **6 Tested Viewports** |
+| Reproducible scenarios | Active-tower Isolation Forest | Across recovery benchmarks | Desktop to mobile |
+
+</div>
+
+All measurements are obtained from the synthetic digital twin or its
+controlled evaluation datasets.
+
+---
+
+## Core Capabilities
+
+| Capability | Description |
+| :--- | :--- |
+| **Telecom Digital Twin** | 30 interconnected cell towers across 5 synthetic metro zones, with deterministic topology, correlated telemetry and dynamic customer demand. |
+| **Live Network Monitoring** | Real-time WebSocket streaming, interactive network topology, KPI sparklines and telemetry charts. |
+| **Fault Simulation** | Six reproducible failure scenarios with configurable severity, target towers and duration. |
+| **ML Anomaly Detection** | Isolation Forest combined with deterministic heartbeat checks, evaluated against a threshold baseline. |
+| **Incident Intelligence** | Explainable probable root causes, customer impact estimation, severity scoring and incident lifecycle tracking. |
+| **Self-Healing Optimization** | Two-stage integer MILP optimization that prioritizes customer restoration and minimizes modeled allocation cost. |
+| **Safe Recovery Execution** | Non-mutating preview, version validation, duplicate-application prevention and atomic recovery execution. |
+| **Persistent Audit Trail** | SQLite WAL persistence for telemetry, incidents, simulation runs and applied recovery plans. |
+| **Enterprise NOC Interface** | Four responsive, lazy-loaded dashboards with interactive topology, accessible controls and reduced-motion support. |
+
+---
+
+## Network Digital Twin
+
+The platform simulates 30 telecom towers distributed across five
+synthetic metropolitan zones.
+
+| Metro Zone | Towers |
+| :--- | ---: |
+| Core CBD | 6 |
+| Technology Corridor | 6 |
+| Dense Residential | 7 |
+| Transit Ring | 6 |
+| Suburban Edge | 5 |
+| **Total** | **30** |
+
+The simulated topology includes:
+
+- 56 symmetric neighboring connections.
+- Haversine distance calculations.
+- Deterministic seeded random generation.
+- Diurnal customer demand patterns.
+- AR(1) temporally correlated telemetry.
+- Dynamic utilization and capacity constraints.
+- Explicit handling of unavailable metrics during tower outages.
+
+### Supported Network Failure Scenarios
+
+| Scenario | Simulated Behavior |
+| :--- | :--- |
+| Network Congestion | Increased load and service degradation. |
+| Tower Outage | Loss of tower availability and heartbeat. |
+| Sudden Traffic Spike | Rapid increase in customer demand. |
+| Backhaul Degradation | Reduced transport-link performance. |
+| Signal Interference | Degraded radio signal and service quality. |
+| Multi-Tower Failure | Simultaneous outages across multiple towers. |
+
+Each scenario supports configurable severity and duration.
+
+<p align="center">
+  <img src="docs/screenshots/multi-tower-failure.png" alt="Multi-tower failure simulation" width="100%" />
+</p>
+
+---
+
+## System Architecture
+
+NetPulse AI follows a modular architecture with independent simulation,
+machine learning, incident intelligence, optimization, persistence,
+and presentation layers.
+
+```mermaid
+flowchart TD
+    subgraph ENGINE["Network Intelligence Engine"]
+        SIM["Digital Twin Engine<br/>30 Towers · 6 Failure Scenarios"]
+        TEL["Synthetic Network Telemetry"]
+        ML["Hybrid Anomaly Detection<br/>Isolation Forest + Heartbeat"]
+        RCA["Incident Intelligence<br/>Probable Root Cause + Customer Impact"]
+        OPT["Recovery Optimizer<br/>HiGHS MILP vs Greedy"]
+
+        SIM --> TEL
+        TEL --> ML
+        ML --> RCA
+        RCA --> OPT
+        SIM --> OPT
+        OPT -->|"Validated operator-approved recovery"| SIM
+    end
+
+    subgraph SERVICES["Backend Services — FastAPI"]
+        API["REST API"]
+        WS["WebSocket Hub"]
+        DB[("SQLite + WAL")]
+    end
+
+    subgraph CLIENT["Enterprise NOC — React + TypeScript"]
+        UI["Overview"]
+        INC["Incidents"]
+        HEAL["Self-Healing"]
+        BENCH["ML & Benchmarks"]
+        STATE["Zustand + TanStack Query"]
+    end
+
+    TEL --> WS
+    SIM --> DB
+    API <--> SIM
+    API <--> OPT
+    API <--> DB
+
+    WS --> STATE
+    API <--> STATE
+
+    STATE --> UI
+    STATE --> INC
+    STATE --> HEAL
+    STATE --> BENCH
+
+    classDef engine fill:#0F766E,color:#fff,stroke:#2DD4BF
+    classDef service fill:#1E3A5F,color:#fff,stroke:#60A5FA
+    classDef client fill:#581C87,color:#fff,stroke:#C084FC
+
+    class SIM,TEL,ML,RCA,OPT engine
+    class API,WS,DB service
+    class UI,INC,HEAL,BENCH,STATE client
 ```
 
----
-
-## Key Features
-
-- **30-Tower Synthetic Digital Twin:** Deterministic seeded topology across 5 metro zones (`Core CBD`, `Tech Corridor`, `Dense Residential`, `Transit Ring`, `Suburban Edge`), Haversine distances (`56` symmetric edges), diurnal traffic curves, and AR(1) temporally correlated KPIs.
-- **Real-Time WebSocket Streaming:** Asynchronous FastAPI loop with bounded per-client queues, slow-client frame coalescing, auto-reconnect backoff, and explicit `null` → `N/A` rendering for unavailable outage metrics.
-- **6 Reproducible Failure Scenarios:** `congestion`, `tower_outage`, `traffic_spike`, `backhaul_degradation`, `signal_interference`, and `multi_tower_failure` with overlap precedence and RNG stream isolation.
-- **Leakage-Free Hybrid Anomaly Detection:** `StandardScaler` + `IsolationForest` trained strictly on normal episodes (`seeds 101–106`), calibrated on validation (`201–203`), and evaluated once on held-out test episodes (`301–305`) alongside a transparent threshold baseline. Separate deterministic heartbeat checks handle dead towers without inflating ML F1.
-- **Explainable Incident Intelligence:** Rule-based probable root cause classification (`tower_outage`, `congestion`, `backhaul_degradation`, `signal_interference`, `unknown_anomaly`) always labeled `probable_unconfirmed`, bounded synthetic customer impact, explainable `0–100` severity/priority (`P1`–`P4`), and deduplicated `active` → `recovered` → `resolved` lifecycle management.
-- **Capacity-Constrained Self-Healing Engine:** Two-stage lexicographic integer MILP via `scipy.optimize.milp` (HiGHS) maximizing customer restoration first, then minimizing 3-band piecewise-linear congestion/distance/health cost — compared fairly against a greedy baseline on identical snapshots, constraints, and `85%` safe headroom caps.
-- **Operator-Safe Recovery & SQLite Persistence:** Pause → Preview → Review → Atomic Idempotent Apply → Resume workflow with full UUID4 boot run IDs, `state_version` stale-plan `409` rejection, `UNIQUE` DB idempotency keys, rollback on DB failure, and WAL-mode SQLite persistence across restarts.
-- **Enterprise Dark NOC Dashboard (Phase 9 Redesigned):** 4 lazy-loaded code-split pages (`Overview`, `Incidents`, `Self-Healing`, `ML & Benchmarks`) built with React 19, TypeScript 6, Tailwind CSS v4, `@xyflow/react`, Recharts, Zustand, and TanStack Query — featuring dark-navy surfaces (`#080D16` / `#101827`), restrained crimson accents (`#E52632`), custom SVG lattice-mast tower nodes, 5 synthetic metro zone hulls, toggleable illustrative coverage rings, live KPI sparklines, honest milestone incident timelines, a 4-step recovery stepper, percentage-annotated confusion matrices, an inline 4-node contention SVG diagram, and reduced-motion/keyboard accessibility.
+For the detailed architecture, see
+[System Architecture](docs/ARCHITECTURE.md).
 
 ---
 
-## Architecture
+## Self-Healing Recovery Engine
+
+Unlike monitoring-only systems, NetPulse AI goes beyond anomaly detection
+by generating feasible traffic redistribution plans.
+
+The recovery optimizer uses a two-stage lexicographic
+**Mixed-Integer Linear Programming (MILP)** formulation implemented with
+SciPy and the HiGHS solver.
+
+### Optimization Objectives
+
+1. Maximize the number of customers whose service can be restored.
+2. Minimize modeled congestion, distance, and receiver health penalties
+   while preserving the optimal restoration count.
+
+### Recovery Constraints
+
+- Only operational neighboring towers may receive redistributed traffic.
+- Receiving towers must respect the configured 85% safe-capacity ceiling.
+- Customer demand must be conserved exactly.
+- Recovery allocations must remain integer-valued.
+- Insufficient capacity must be reported explicitly.
+- Recovery previews must not mutate the live simulation.
+
+### Operator-Controlled Recovery Workflow
 
 ```mermaid
 flowchart LR
-    subgraph Client["Frontend (React 19 + TS + Vite 8 / Nginx)"]
-        UI["4 Lazy NOC Views\n(Overview / Incidents / Self-Healing / ML)"]
-        RF["Interactive Topology\n(@xyflow/react)"]
-        CH["Live & Eval Charts\n(Recharts)"]
-        ZS["Zustand Live Store\n+ TanStack Query"]
-    end
-
-    subgraph Backend["Backend (FastAPI Single-Process Runtime)"]
-        API["REST API (/api/*)"]
-        WS["WebSocket Hub (/ws/telemetry)"]
-        SIM["Digital Twin Engine\n(30 Towers + 6 Scenarios)"]
-        ML["Hybrid Detector\n(Heartbeat + Isolation Forest)"]
-        INT["Root Cause, Impact\n& Incident Lifecycle"]
-        OPT["HiGHS MILP vs Greedy\n(RecoveryService)"]
-        DB[("SQLite + WAL\n(Named Docker Volume)")]
-    end
-
-    UI --> RF & CH & ZS
-    ZS <-->|"HTTP JSON (/api)"| API
-    ZS <-->|"WS Push (/ws)"| WS
-    SIM --> WS
-    SIM --> ML --> INT
-    SIM --> OPT
-    API --> SIM & OPT & DB
-    SIM --> DB
+    A["Detect Failure"] --> B["Analyze Impact"]
+    B --> C["Pause Simulation"]
+    C --> D["Generate Preview"]
+    D --> E["Compare MILP vs Greedy"]
+    E --> F{"Plan Valid?"}
+    F -->|"Yes"| G["Apply Recovery"]
+    F -->|"Stale or Invalid"| D
+    G --> H["Verify Restored Service"]
+    H --> I["Persist Audit Record"]
+    I --> J["Resume Simulation"]
 ```
+
+The system rejects stale recovery plans using state-version checks and
+prevents duplicate application through idempotency safeguards.
+
+<p align="center">
+  <img src="docs/screenshots/recovery-comparison.png" alt="MILP versus greedy recovery preview" width="100%" />
+</p>
+
+---
+
+## Measured Results
+
+> All results in this section are based on synthetic data and controlled
+> simulation experiments. They are not measurements from a real telecom network.
+
+### 1. Machine Learning Evaluation
+
+The anomaly detection pipeline uses `StandardScaler` and
+`IsolationForest`, with deterministic heartbeat detection for offline towers.
+
+Training, calibration and testing use separate episode seeds to prevent
+data leakage.
+
+| Dataset | Seeds |
+| :--- | :--- |
+| Normal training episodes | 101–106 |
+| Validation and threshold calibration | 201–203 |
+| Held-out test episodes | 301–305 |
+
+**Held-out evaluation size: 27,000 telemetry observations.**
+
+| Model | Precision | Recall | F1-Score | FPR | ROC-AUC | PR-AUC |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hybrid Isolation Forest | **0.8542** | 0.9737 | **0.9100** | **0.0046** | — | — |
+| Hybrid Threshold Baseline | 0.8463 | **0.9765** | 0.9068 | 0.0049 | — | — |
+| Active-Only Isolation Forest | **0.7931** | 0.9603 | **0.8687** | **0.0046** | **0.9983** | 0.8778 |
+| Active-Only Threshold Baseline | 0.7831 | **0.9645** | 0.8644 | 0.0049 | 0.9959 | **0.9764** |
+
+#### Key Findings
+
+- Hybrid anomaly detection achieved an F1-score of **91.00%**.
+- Active-tower Isolation Forest achieved a ROC-AUC of **0.9983**.
+- Normal-traffic false positive rate was **0.46%**.
+- Isolation Forest achieved higher precision, F1-score and ROC-AUC
+  than its corresponding threshold baseline.
+- The threshold baseline achieved better recall, PR-AUC and
+  inference speed.
+
+The evaluation deliberately reports both hybrid and active-only results
+to avoid overstating ML performance through deterministic outage detection.
+
+ROC-AUC and PR-AUC are reported as scalar metrics because the stored
+evaluation artifacts do not contain raw curve coordinates.
+
+<p align="center">
+  <img src="docs/screenshots/ml-benchmarks.png" alt="Machine learning evaluation dashboard" width="100%" />
+</p>
+
+[Read the complete ML evaluation report](docs/ML_EVALUATION.md)
+
+---
+
+### 2. Recovery Optimization Benchmarks
+
+The HiGHS MILP optimizer was compared with a deterministic greedy
+baseline using identical input snapshots and constraints.
+
+| Benchmark Metric | Result |
+| :--- | ---: |
+| Recovery evaluations | **36** |
+| Scenario configurations | 12 |
+| Independent random seeds | 3 |
+| Equal customer restoration count | 36/36 |
+| Lower MILP modeled allocation cost | **30/36** |
+| Exact ties | 6/36 |
+| Greedy lower-cost outcomes | 0 |
+| Recovery-induced capacity violations | **0** |
+
+The optimizer also underwent 100 randomized multi-fault stress tests,
+with no observed capacity or customer-conservation violations.
+
+### 3. Shared-Capacity Contention Experiment
+
+A controlled four-node experiment demonstrates a situation where
+locally greedy allocation fails to achieve globally optimal recovery.
+
+<div align="center">
+
+| Recovery Strategy | Customers Restored | Customers Unserved |
+| :--- | ---: | ---: |
+| Greedy Baseline | 120 / 200 | 80 |
+| **HiGHS MILP** | **200 / 200** | **0** |
+| Exhaustive Mathematical Optimum | 200 / 200 | 0 |
+
+**66.67% more customers restored than greedy in this controlled experiment.**
+
+</div>
+
+<p align="center">
+  <img src="docs/screenshots/ml-contention.png" alt="Four-node shared-capacity experiment comparing greedy and MILP optimization" width="100%" />
+</p>
+
+Greedy allocation serves the largest failed source first, potentially
+occupying capacity needed by a source with fewer eligible neighbors.
+Joint integer optimization considers all competing demands together.
+
+### 4. Live Multi-Tower Recovery Demonstration
+
+In a separate 30-tower contention experiment, two towers experienced
+simultaneous outages.
+
+| Metric | Greedy | HiGHS MILP |
+| :--- | ---: | ---: |
+| Initial unserved customers | 1,852 | 1,852 |
+| Restored customers | 1,441 | **1,496** |
+| Remaining unserved customers | 411 | **356** |
+
+The optimized recovery restored **55 additional simulated customers**
+compared with greedy allocation in this specific experiment.
+
+Full restoration is not guaranteed when neighboring towers lack
+sufficient capacity.
+
+> Modeled allocation cost represents congestion, distance and health
+> penalties. It does not represent actual monetary savings.
+
+[Read the complete recovery benchmark report](docs/RECOVERY_BENCHMARK.md)
+
+---
+
+## Enterprise NOC Dashboard
+
+The frontend provides four dedicated operational workspaces.
+
+| Workspace | Purpose |
+| :--- | :--- |
+| **Overview** | Real-time network health, customer availability, topology, fault injection and telemetry. |
+| **Incidents** | Incident filtering, severity distribution, probable root causes, evidence and customer impact. |
+| **Self-Healing** | Recovery readiness, optimized versus greedy comparison, validated execution and audit history. |
+| **ML & Benchmarks** | Model evaluation, confusion matrices, scenario recall and optimization benchmarks. |
+
+### Application Gallery
+
+| Healthy Network | Tower Intelligence |
+| :---: | :---: |
+| <img src="docs/screenshots/overview.png" width="100%" alt="Network overview" /> | <img src="docs/screenshots/tower-detail.png" width="100%" alt="Tower detail" /> |
+
+| Multi-Tower Failure | Incident Intelligence |
+| :---: | :---: |
+| <img src="docs/screenshots/multi-tower-failure.png" width="100%" alt="Multi-tower outage" /> | <img src="docs/screenshots/incidents.png" width="100%" alt="Incident management" /> |
+
+| Recovery Preview | Applied Recovery |
+| :---: | :---: |
+| <img src="docs/screenshots/recovery-comparison.png" width="100%" alt="Recovery comparison" /> | <img src="docs/screenshots/recovery-applied.png" width="100%" alt="Applied recovery" /> |
+
+| Machine Learning Evaluation | Mathematical Optimization |
+| :---: | :---: |
+| <img src="docs/screenshots/ml-benchmarks.png" width="100%" alt="ML benchmarks" /> | <img src="docs/screenshots/ml-contention.png" width="100%" alt="Contention benchmark" /> |
+
+<details>
+<summary><strong>View mobile responsive dashboard</strong></summary>
+
+<br/>
+
+<div align="center">
+  <img src="docs/screenshots/mobile-overview.png" alt="Mobile responsive NOC dashboard" width="300" />
+</div>
+
+</details>
 
 ---
 
 ## Technology Stack
 
-- **Backend:** Python `3.13`, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite (WAL), WebSockets, NumPy, Pandas, scikit-learn (`IsolationForest`), SciPy (`scipy.optimize.milp` / HiGHS), Uvicorn, Pytest, httpx.
-- **Frontend:** React `19.3`, TypeScript `6.0`, Vite `8.4`, Tailwind CSS v4 (`@tailwindcss/vite`), Lucide React, Recharts `3`, React Flow (`@xyflow/react` `13`), Zustand `5`, TanStack Query `5`, Vitest `5`, Testing Library.
-- **Deployment:** Docker multi-stage builds (`python:3.13-slim`, `node:22-alpine`, `nginx:1.27-alpine`), Docker Compose with named SQLite volume and Nginx `/api` + `/ws` reverse proxying.
+| Layer | Technologies |
+| :--- | :--- |
+| **Programming Languages** | Python, TypeScript |
+| **Frontend** | React 19, Vite, Tailwind CSS v4 |
+| **Data Visualization** | React Flow, Recharts, SVG |
+| **State Management** | Zustand, TanStack Query |
+| **Backend** | FastAPI, Uvicorn, Pydantic |
+| **Machine Learning** | scikit-learn, NumPy, Pandas |
+| **Optimization** | SciPy, HiGHS MILP |
+| **Database** | SQLite WAL, SQLAlchemy |
+| **Communication** | REST APIs, WebSockets |
+| **Testing** | Pytest, Vitest, Testing Library |
+| **Infrastructure** | Docker, Docker Compose, Nginx |
+| **Version Control** | Git, GitHub |
 
 ---
 
-## Verified Measured Results *(Synthetic Digital Twin — Not Real Carrier Data)*
+## Repository Structure
 
-### ML Anomaly Detection (`27,000` Held-Out Test Rows, Seeds `301–305`)
-
-| Evaluation Scope / Model | Precision | Recall | F1-Score | FPR | ROC-AUC | PR-AUC |
-|---|---:|---:|---:|---:|---:|---:|
-| **Hybrid IF (incl. Heartbeat)** | `0.8542` | `0.9737` | **`0.9100`** | `0.0046` | — | — |
-| **Hybrid Threshold Baseline** | `0.8463` | `0.9765` | `0.9068` | `0.0049` | — | — |
-| **Active-Only Isolation Forest** | `0.7931` | `0.9603` | **`0.8687`** | `0.0046` | `0.9983` | `0.8778` |
-| **Active-Only Threshold Baseline** | `0.7831` | `0.9645` | `0.8644` | `0.0049` | `0.9959` | **`0.9764`** |
-
-*Honest note:* Isolation Forest leads on F1, Precision, FPR, and ROC-AUC, while the static threshold baseline achieves higher PR-AUC (`0.9764` vs `0.8778`), higher `signal_interference` recall (`1.0000` vs `0.8919`), and faster inference (`0.831` vs `14.103 ms / 1k rows`).
-
-### Self-Healing Optimization Benchmarks (HiGHS MILP vs Greedy)
-
-- **36 multi-seed evaluations (`12` scenarios × seeds `42, 77, 123`):** `0` recovery-induced capacity violations, `0` non-optimal/timed-out solves, `36/36` ties on served count (`30` with strictly lower MILP modeled allocation cost, `6` exact ties, `0` greedy-lower-cost).
-- **100 randomized multi-fault stress problems:** `0` capacity violations, `0` conservation violations, `100/100` optimal MILP restored `≥` greedy restored.
-- **4-node exhaustive-verified shared-capacity experiment:** Exhaustive optimum = `200/200`; **HiGHS MILP = `200/200`** (`0` unserved); **Greedy = `120/200`** (`80` stranded).
-- **Live 30-tower contention test (`Tick 187`, `TWR-001` & `TWR-002` outage):** **HiGHS MILP restored `1,496` users** (`1,852 → 356` unserved) vs **Greedy `1,441` users** (`1,852 → 411` unserved) — `+55` additional restored customers.
-
-### Automated Verification Counts
-
-- **Backend `pytest`:** **`48 passed, 1 warning`** across the 7 test suites (`test_health`, `test_simulation`, `test_scenarios`, `test_ml`, `test_intelligence`, `test_optimization`, `test_api_ws`; `pip check`: zero broken requirements). *(Note: during one full run under concurrent Docker background load, `test_randomized_100_recovery_problems_preserve_all_invariants` logged `2` transient `1.0s` HiGHS timeouts while preserving `0` violations; immediate re-run passed `6/6` in `4.75s`.)*
-- **Frontend `vitest`:** **`6 test files, 15 passed`** (`nocStore.test.ts`, `topologyLayout.test.ts`, `Sparkline.test.tsx`, `NetworkTopologyGraph.test.tsx`, `phase9d.test.tsx`, `App.test.tsx`).
-- **Frontend `eslint`, `tsc -b && vite build`, `npm audit`:** Exit `0`; **`0` vulnerabilities**; initial entry chunk **`297.78 kB`** (`91.98 kB` gzip) after lazy page splitting, zero `>500 kB` chunk warnings.
+```text
+NetPulse-AI/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/                # REST and WebSocket endpoints
+│   │   ├── db/                 # SQLite persistence models
+│   │   ├── intelligence/       # Root cause and customer impact
+│   │   ├── ml/                 # Anomaly detection pipeline
+│   │   ├── optimization/       # MILP and greedy algorithms
+│   │   ├── schemas/            # API contracts
+│   │   ├── services/           # Runtime and service coordination
+│   │   └── simulation/         # Telecom digital twin engine
+│   ├── artifacts/              # Evaluation and benchmark reports
+│   ├── scripts/                # Reproducible experiment scripts
+│   ├── tests/                  # Backend automated tests
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/                # API integration
+│   │   ├── components/         # Reusable dashboard components
+│   │   ├── hooks/              # Live telemetry hooks
+│   │   ├── pages/              # Four operational dashboards
+│   │   ├── store/              # Application state
+│   │   ├── types/              # TypeScript contracts
+│   │   └── utils/              # Formatting and utilities
+│   ├── public/
+│   ├── package.json
+│   ├── nginx.conf
+│   └── Dockerfile
+│
+├── docs/
+│   ├── screenshots/
+│   ├── ARCHITECTURE.md
+│   ├── API_REFERENCE.md
+│   ├── ML_EVALUATION.md
+│   ├── RECOVERY_BENCHMARK.md
+│   └── PHASE9_FINAL_VALIDATION.md
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
 ---
 
-## Screenshots *(Captured from Docker Deployment at `http://127.0.0.1:8088/`)*
+## Getting Started
 
-| Normal Live Overview | Tower Detail Drawer (`TWR-001`) |
-| :---: | :---: |
-| ![Overview — healthy live 30-tower digital twin](docs/screenshots/overview.png) | ![Tower detail drawer showing exact accounting & synthetic RF KPIs](docs/screenshots/tower-detail.png) |
+### Prerequisites
 
-| Multi-Tower Failure (`TWR-001`, `TWR-002`) | Incident Intelligence (`Probable — Unconfirmed`) |
-| :---: | :---: |
-| ![Overview during active multi-tower outage](docs/screenshots/multi-tower-failure.png) | ![Incidents table and root-cause evidence drawer](docs/screenshots/incidents.png) |
+- Git
+- Docker Desktop or Docker Engine
+- Docker Compose
 
-| Self-Healing Preview (HiGHS MILP vs Greedy) | Verified Applied Recovery & Audit Trail |
-| :---: | :---: |
-| ![Side-by-side MILP vs Greedy recovery comparison](docs/screenshots/recovery-comparison.png) | ![Verified live recovery apply and persisted SQLite audit row](docs/screenshots/recovery-applied.png) |
+Docker is the recommended installation method because it generates the
+required ML artifacts and configures the application dependencies
+automatically.
 
-| ML Evaluation & Confusion Matrices | 4-Node Contention Diagram & Benchmarks |
-| :---: | :---: |
-| ![Isolation Forest vs baseline metrics and percentage-annotated confusion matrices](docs/screenshots/ml-benchmarks.png) | ![4-node shared-capacity contention SVG diagram and seed-filterable benchmark table](docs/screenshots/ml-contention.png) |
+### 1. Clone the Repository
 
-| Mobile Responsive Overview (`390 × 844`) |
-| :---: |
-| ![Responsive mobile NOC overview layout](docs/screenshots/mobile-overview.png) |
+```bash
+git clone https://github.com/Anav-000/NetPulse-AI.git
+cd NetPulse-AI
+```
 
----
+### 2. Build and Start the Application
 
-## Quick Start
+```bash
+docker compose up --build -d
+```
 
-### Option A: Docker Compose (Recommended — Fresh Checkout Ready)
+### 3. Open the Application
 
-The backend image deterministically generates the ML model artifact (`isolation_forest_bundle.joblib`) and evaluation/benchmark JSONs during `docker build`, so fresh checkouts run immediately without untracked local artifacts.
+| Service | URL |
+| :--- | :--- |
+| NOC Dashboard | http://localhost:8080 |
+| Backend Health API | http://localhost:8000/api/health |
+| Swagger API Documentation | http://localhost:8000/docs |
+
+If port `8080` is already occupied, use an alternative frontend port.
+
+**Windows PowerShell:**
 
 ```powershell
-# Start stack (local-only 127.0.0.1 binding; default frontend port 8080)
+$env:FRONTEND_PORT="8088"
 docker compose up --build -d
+```
 
-# If port 8080 is already occupied on your machine:
-$env:FRONTEND_PORT="8088"; docker compose up --build -d
+**Linux / macOS:**
 
-# Check health & logs
+```bash
+FRONTEND_PORT=8088 docker compose up --build -d
+```
+
+The dashboard will then be available at:
+
+**http://localhost:8088**
+
+### 4. Check Container Health
+
+```bash
 docker compose ps
 docker compose logs --tail=50 backend
 ```
 
-*(Windows fallback if the plugin subcommand is unavailable: use `docker-compose up --build -d`.)*
+### 5. Stop the Application
 
-**URLs:**
-- Frontend NOC Dashboard (Nginx): `http://127.0.0.1:8080/` *(or `$env:FRONTEND_PORT`)*
-- Backend Direct API: `http://127.0.0.1:8000/api/health`
-- Interactive Swagger / OpenAPI Docs: `http://127.0.0.1:8000/docs`
+```bash
+docker compose down
+```
 
-### Option B: Local Windows PowerShell Development
+The named SQLite volume preserves historical recovery and incident
+records across ordinary container restarts.
+
+---
+
+## Local Development
+
+<details>
+<summary><strong>Windows PowerShell setup without Docker</strong></summary>
+
+### Backend
+
+From the project root:
 
 ```powershell
-# 1. Backend setup & ML artifact generation
 python -m venv backend\.venv
+
 backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+
 backend\.venv\Scripts\python.exe backend\scripts\run_phase3_ml.py
+
 backend\.venv\Scripts\python.exe backend\scripts\run_phase5_benchmark.py
 
-# 2. Start backend
 Set-Location backend
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
-# 3. In a second PowerShell window, start frontend
-Set-Location D:\NetPulse-AI\frontend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+### Frontend
+
+In another terminal, navigate to the project's `frontend` directory:
+
+```powershell
 npm ci
 npm run dev
 ```
 
-Frontend dev server opens at `http://localhost:5173/` (proxies `/api` and `/ws` to `127.0.0.1:8000`).
+Open:
 
-### Running Tests
-
-```powershell
-# Backend
-Set-Location D:\NetPulse-AI\backend; .\.venv\Scripts\python.exe -m pytest
-
-# Frontend
-Set-Location D:\NetPulse-AI\frontend; npm run lint; npm run build; npx vitest run --pool=threads
+```text
+http://localhost:5173
 ```
 
----
+The Vite development server proxies `/api` and `/ws` requests to the
+FastAPI backend.
 
-## Documentation Index
-
-- [Project Specification](docs/PROJECT_SPEC.md)
-- [System Architecture](docs/ARCHITECTURE.md)
-- [Implementation Plan](docs/IMPLEMENTATION_PLAN.md)
-- [REST API & WebSocket Reference](docs/API_REFERENCE.md)
-- [ML Evaluation Report](docs/ML_EVALUATION.md)
-- [Incident Intelligence Report](docs/INCIDENT_INTELLIGENCE.md)
-- [Recovery Benchmark Report](docs/RECOVERY_BENCHMARK.md)
-- [Interview Demonstration Guide (20+ Q&As)](docs/INTERVIEW_DEMO_GUIDE.md)
-- [Limitations & Production Roadmap](docs/LIMITATIONS_AND_ROADMAP.md)
-- Validation Logs: [Phase 2](docs/PHASE2_VALIDATION.md) · [Phase 6](docs/PHASE6_VALIDATION.md) · [Phase 7](docs/FRONTEND_VALIDATION.md) · [Phase 8 Final](docs/FINAL_VALIDATION.md) · [Phase 9 UI Redesign Plan](docs/UI_REDESIGN_PLAN.md) · [Phase 9 Final](docs/PHASE9_FINAL_VALIDATION.md)
+</details>
 
 ---
 
-## Honest Limitations
+## Demonstration Workflow
 
-- All telemetry, latencies, packet losses, throughput, and customer degradation values are **synthetic estimates**.
-- Root cause classifications are **heuristic** and explicitly labeled `probable_unconfirmed`.
-- Self-healing transfers are **single-hop** only; offloading from backhaul/interference sites does not repair the underlying link/RF fault.
-- **Single-process MVP runtime** (`--workers 1`) with no multi-user authentication; bound to `127.0.0.1` by default.
-- See [docs/LIMITATIONS_AND_ROADMAP.md](docs/LIMITATIONS_AND_ROADMAP.md) for the full list and production scaling roadmap.
+The following sequence demonstrates the complete network assurance
+workflow.
+
+1. Launch the dashboard and observe the healthy 30-tower network.
+2. Select **Multi-Tower Failure** in scenario controls.
+3. Target `TWR-001` and `TWR-002`.
+4. Configure severity and duration, then inject the fault.
+5. Observe tower availability, affected customers and unserved demand.
+6. Open **Incidents** and inspect probable root causes and evidence.
+7. Navigate to **Self-Healing** and pause the simulation.
+8. Generate a recovery preview.
+9. Compare HiGHS MILP with the greedy baseline.
+10. Apply the optimized recovery plan.
+11. Verify live customer availability and redistributed traffic.
+12. Resume the simulation and inspect benchmark results.
+
+For an interview-ready demonstration, see the
+[Interview Demo Guide](docs/INTERVIEW_DEMO_GUIDE.md).
+
+---
+
+## Testing and Engineering Quality
+
+<div align="center">
+
+| Verification Component | Result |
+| :--- | :---: |
+| Backend automated tests | **48 Passed** |
+| Frontend automated tests | **15 Passed** |
+| Total automated tests | **63 Passed** |
+| Frontend lint | **Passed** |
+| TypeScript production build | **Passed** |
+| Docker build and runtime | **Passed** |
+| Responsive viewport validation | **6 Viewports** |
+| Topology node overlap check | **0 Overlaps** |
+
+</div>
+
+### Run Backend Tests
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m pytest
+```
+
+### Run Frontend Tests
+
+From the project root:
+
+```bash
+cd frontend
+npm run lint
+npm run build
+npx vitest run --pool=threads
+```
+
+### Implemented Engineering Safeguards
+
+- Deterministic simulation and reproducible experiments.
+- Separate ML training, validation and test episodes.
+- Exact customer-demand conservation.
+- Receiver capacity validation.
+- Non-mutating recovery previews.
+- Version-based stale-plan rejection.
+- Idempotent recovery application.
+- Database rollback on persistence failure.
+- WebSocket reconnection with backoff.
+- Bounded live telemetry history.
+- React lazy loading and route-level code splitting.
+- Regression tests for recovery topology visibility.
+
+The initial production JavaScript entry bundle measured approximately
+**297.78 kB**, with the redesigned pages loaded separately.
+
+One earlier optimization test run encountered transient one-second
+solver timeouts under concurrent CPU load. The optimization suite
+subsequently passed, followed by a clean full backend run of 48 tests.
+
+[Read the final validation report](docs/PHASE9_FINAL_VALIDATION.md)
+
+---
+
+## Documentation
+
+| Document | Description |
+| :--- | :--- |
+| [Project Specification](docs/PROJECT_SPEC.md) | Scope, requirements and simulation design |
+| [System Architecture](docs/ARCHITECTURE.md) | Component design and optimization formulation |
+| [API Reference](docs/API_REFERENCE.md) | REST endpoints and WebSocket contracts |
+| [ML Evaluation](docs/ML_EVALUATION.md) | Model training, evaluation and performance |
+| [Incident Intelligence](docs/INCIDENT_INTELLIGENCE.md) | Root-cause rules and customer impact |
+| [Recovery Benchmarks](docs/RECOVERY_BENCHMARK.md) | Optimization experiments and comparisons |
+| [Implementation Plan](docs/IMPLEMENTATION_PLAN.md) | Development phases and acceptance criteria |
+| [UI Redesign Plan](docs/UI_REDESIGN_PLAN.md) | Enterprise dashboard design system |
+| [Core Validation](docs/FINAL_VALIDATION.md) | Original system validation |
+| [Final UI Validation](docs/PHASE9_FINAL_VALIDATION.md) | Redesigned system verification |
+| [Interview Demo Guide](docs/INTERVIEW_DEMO_GUIDE.md) | Demonstration workflow and technical Q&A |
+| [Limitations & Roadmap](docs/LIMITATIONS_AND_ROADMAP.md) | Constraints and future development |
+
+---
+
+## Limitations
+
+NetPulse AI is a functional engineering prototype, not a
+production-certified telecom management system.
+
+- All simulated network metrics and customer counts are synthetic.
+- Root-cause classifications are heuristic and remain probable,
+  rather than confirmed physical diagnoses.
+- Recovery supports single-hop traffic redistribution only.
+- Restoring customer service does not repair failed physical equipment.
+- Full recovery depends on available neighboring capacity.
+- The current runtime uses a single backend process.
+- Multi-user authentication and authorization are outside the MVP scope.
+- Solver runtimes may vary with workload and available CPU resources.
+
+### Future Research Directions
+
+- Real-world telecom telemetry integration.
+- Predictive maintenance using temporal machine learning.
+- Multi-hop network recovery optimization.
+- Distributed event-stream processing.
+- Multi-operator access control and audit management.
+- CI/CD-based continuous regression testing.
+- Cloud-native deployment and horizontal scalability.
+
+---
+
+## Author
+
+<div align="center">
+
+### Arnav Kumar
+
+**Computer Science & Engineering**  
+**National Institute of Technology Patna**
+
+Interested in artificial intelligence, full-stack engineering,
+distributed systems, network intelligence, and applied optimization.
+
+[![GitHub](https://img.shields.io/badge/GitHub-Anav--000-181717?style=for-the-badge&logo=github)](https://github.com/Anav-000)
+
+</div>
+
+---
+
+<div align="center">
+
+**NetPulse AI**
+
+*An engineering approach to intelligent, resilient and self-healing networks.*
+
+If you find this project interesting, consider giving the repository a star.
+
+[Back to Top](#netpulse-ai)
+
+</div>
