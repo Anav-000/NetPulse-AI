@@ -9,11 +9,19 @@ export const ZONE_LABELS: Record<ZoneId, string> = {
 } as const
 
 export const ZONE_COLORS: Record<ZoneId, string> = {
-  core_cbd: '#38bdf8',
+  core_cbd: '#22d3ee',
   tech_corridor: '#818cf8',
   dense_residential: '#34d399',
   transit_ring: '#fbbf24',
-  suburban_edge: '#a78bfa',
+  suburban_edge: '#c084fc',
+} as const
+
+export const ZONE_BG_TINTS: Record<ZoneId, { fill: string; stroke: string }> = {
+  core_cbd: { fill: 'rgba(34, 211, 238, 0.055)', stroke: 'rgba(34, 211, 238, 0.30)' },
+  tech_corridor: { fill: 'rgba(129, 140, 248, 0.055)', stroke: 'rgba(129, 140, 248, 0.30)' },
+  dense_residential: { fill: 'rgba(52, 211, 153, 0.055)', stroke: 'rgba(52, 211, 153, 0.30)' },
+  transit_ring: { fill: 'rgba(251, 191, 36, 0.05)', stroke: 'rgba(251, 191, 36, 0.28)' },
+  suburban_edge: { fill: 'rgba(192, 132, 252, 0.055)', stroke: 'rgba(192, 132, 252, 0.28)' },
 } as const
 
 export const STATUS_META: Record<
@@ -118,3 +126,12 @@ export function formatSimTime(iso: string | null | undefined): string {
   if (Number.isNaN(d.getTime())) return iso
   return d.toISOString().replace('T', ' ').slice(0, 19) + ' UTC'
 }
+
+export const NOC_TOOLTIP_STYLE = {
+  backgroundColor: '#101827',
+  borderColor: '#364761',
+  borderRadius: '6px',
+  fontSize: 12,
+  color: '#f1f5f9',
+  boxShadow: '0 8px 24px rgba(2, 6, 15, 0.55)',
+} as const

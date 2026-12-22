@@ -27,7 +27,7 @@ Digital Twin (30 Towers) → Live Telemetry (WS) → ML Anomaly Detection (Isola
 - **Explainable Incident Intelligence:** Rule-based probable root cause classification (`tower_outage`, `congestion`, `backhaul_degradation`, `signal_interference`, `unknown_anomaly`) always labeled `probable_unconfirmed`, bounded synthetic customer impact, explainable `0–100` severity/priority (`P1`–`P4`), and deduplicated `active` → `recovered` → `resolved` lifecycle management.
 - **Capacity-Constrained Self-Healing Engine:** Two-stage lexicographic integer MILP via `scipy.optimize.milp` (HiGHS) maximizing customer restoration first, then minimizing 3-band piecewise-linear congestion/distance/health cost — compared fairly against a greedy baseline on identical snapshots, constraints, and `85%` safe headroom caps.
 - **Operator-Safe Recovery & SQLite Persistence:** Pause → Preview → Review → Atomic Idempotent Apply → Resume workflow with full UUID4 boot run IDs, `state_version` stale-plan `409` rejection, `UNIQUE` DB idempotency keys, rollback on DB failure, and WAL-mode SQLite persistence across restarts.
-- **Enterprise Dark NOC Dashboard:** 4 lazy-loaded code-split pages (`Overview`, `Incidents`, `Self-Healing`, `ML & Benchmarks`) built with React 19, TypeScript 6, Tailwind CSS v4, `@xyflow/react`, Recharts, Zustand, and TanStack Query.
+- **Enterprise Dark NOC Dashboard (Phase 9 Redesigned):** 4 lazy-loaded code-split pages (`Overview`, `Incidents`, `Self-Healing`, `ML & Benchmarks`) built with React 19, TypeScript 6, Tailwind CSS v4, `@xyflow/react`, Recharts, Zustand, and TanStack Query — featuring dark-navy surfaces (`#080D16` / `#101827`), restrained crimson accents (`#E52632`), custom SVG lattice-mast tower nodes, 5 synthetic metro zone hulls, toggleable illustrative coverage rings, live KPI sparklines, honest milestone incident timelines, a 4-step recovery stepper, percentage-annotated confusion matrices, an inline 4-node contention SVG diagram, and reduced-motion/keyboard accessibility.
 
 ---
 
@@ -94,9 +94,9 @@ flowchart LR
 
 ### Automated Verification Counts
 
-- **Backend `pytest`:** **`48 passed, 1 warning`** (`test_health`, `test_simulation`, `test_scenarios`, `test_ml`, `test_intelligence`, `test_optimization`, `test_api_ws`; `pip check`: zero broken requirements).
-- **Frontend `vitest`:** **`2 test files, 6 passed`** (`nocStore.test.ts`, `App.test.tsx`).
-- **Frontend `eslint`, `tsc -b && vite build`, `npm audit`:** Exit `0`; **`0` vulnerabilities**; initial entry chunk **`289.14 kB`** (`89.51 kB` gzip) after lazy page splitting.
+- **Backend `pytest`:** **`48 passed, 1 warning`** across the 7 test suites (`test_health`, `test_simulation`, `test_scenarios`, `test_ml`, `test_intelligence`, `test_optimization`, `test_api_ws`; `pip check`: zero broken requirements). *(Note: during one full run under concurrent Docker background load, `test_randomized_100_recovery_problems_preserve_all_invariants` logged `2` transient `1.0s` HiGHS timeouts while preserving `0` violations; immediate re-run passed `6/6` in `4.75s`.)*
+- **Frontend `vitest`:** **`6 test files, 15 passed`** (`nocStore.test.ts`, `topologyLayout.test.ts`, `Sparkline.test.tsx`, `NetworkTopologyGraph.test.tsx`, `phase9d.test.tsx`, `App.test.tsx`).
+- **Frontend `eslint`, `tsc -b && vite build`, `npm audit`:** Exit `0`; **`0` vulnerabilities**; initial entry chunk **`297.78 kB`** (`91.98 kB` gzip) after lazy page splitting, zero `>500 kB` chunk warnings.
 
 ---
 
@@ -114,9 +114,13 @@ flowchart LR
 | :---: | :---: |
 | ![Side-by-side MILP vs Greedy recovery comparison](docs/screenshots/recovery-comparison.png) | ![Verified live recovery apply and persisted SQLite audit row](docs/screenshots/recovery-applied.png) |
 
-| ML Evaluation & Recovery Benchmarks | Mobile Responsive Overview (`390 × 844`) |
+| ML Evaluation & Confusion Matrices | 4-Node Contention Diagram & Benchmarks |
 | :---: | :---: |
-| ![Isolation Forest vs baseline metrics and confusion matrices](docs/screenshots/ml-benchmarks.png) | ![Responsive mobile NOC overview layout](docs/screenshots/mobile-overview.png) |
+| ![Isolation Forest vs baseline metrics and percentage-annotated confusion matrices](docs/screenshots/ml-benchmarks.png) | ![4-node shared-capacity contention SVG diagram and seed-filterable benchmark table](docs/screenshots/ml-contention.png) |
+
+| Mobile Responsive Overview (`390 × 844`) |
+| :---: |
+| ![Responsive mobile NOC overview layout](docs/screenshots/mobile-overview.png) |
 
 ---
 
@@ -189,7 +193,7 @@ Set-Location D:\NetPulse-AI\frontend; npm run lint; npm run build; npx vitest ru
 - [Recovery Benchmark Report](docs/RECOVERY_BENCHMARK.md)
 - [Interview Demonstration Guide (20+ Q&As)](docs/INTERVIEW_DEMO_GUIDE.md)
 - [Limitations & Production Roadmap](docs/LIMITATIONS_AND_ROADMAP.md)
-- Validation Logs: [Phase 2](docs/PHASE2_VALIDATION.md) · [Phase 6](docs/PHASE6_VALIDATION.md) · [Phase 7](docs/FRONTEND_VALIDATION.md) · [Final Validation](docs/FINAL_VALIDATION.md)
+- Validation Logs: [Phase 2](docs/PHASE2_VALIDATION.md) · [Phase 6](docs/PHASE6_VALIDATION.md) · [Phase 7](docs/FRONTEND_VALIDATION.md) · [Phase 8 Final](docs/FINAL_VALIDATION.md) · [Phase 9 UI Redesign Plan](docs/UI_REDESIGN_PLAN.md) · [Phase 9 Final](docs/PHASE9_FINAL_VALIDATION.md)
 
 ---
 

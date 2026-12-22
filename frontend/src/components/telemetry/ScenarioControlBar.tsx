@@ -6,7 +6,7 @@ import { useScenariosQuery } from '../../api/queries'
 import { useNocStore } from '../../store/nocStore'
 import type { ActiveScenario, ScenarioType } from '../../types/api'
 import { SCENARIO_LABELS } from '../../utils/format'
-import { Badge, Panel } from '../ui/Primitives'
+import { Badge, Button, Panel } from '../ui/Primitives'
 
 const EMPTY_SCENARIOS: ActiveScenario[] = []
 
@@ -72,20 +72,28 @@ export function ScenarioControlBar() {
 
   return (
     <Panel
+      compact
       title="Scenario Simulation Controls"
-      subtitle="Inject reproducible faults into the synthetic digital twin"
+      subtitle="Inject reproducible synthetic faults into the digital twin"
       actions={
-        activeScenarios.length > 0 ? (
-          <button
-            type="button"
-            onClick={() => clearMutation.mutate()}
-            disabled={clearMutation.isPending}
-            className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface-elevated hover:border-red-500/50 px-2.5 py-1 text-xs text-text-secondary hover:text-red-300"
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Clear All ({activeScenarios.length})
-          </button>
-        ) : undefined
+        <div className="flex items-center gap-2">
+          {activeScenarios.length > 0 && (
+            <Badge className="bg-red-500/15 text-red-200 border-red-500/40 font-mono text-[10px]">
+              {activeScenarios.length} active
+            </Badge>
+          )}
+          {activeScenarios.length > 0 && (
+            <Button
+              variant="danger"
+              size="xs"
+              onClick={() => clearMutation.mutate()}
+              disabled={clearMutation.isPending}
+            >
+              <Trash2 className="h-3 w-3" aria-hidden="true" />
+              Clear All
+            </Button>
+          )}
+        </div>
       }
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
@@ -97,7 +105,7 @@ export function ScenarioControlBar() {
             id="scenario-select"
             value={scenarioType}
             onChange={(e) => setScenarioType(e.target.value as ScenarioType)}
-            className="w-full rounded border border-border-subtle bg-surface-elevated px-2.5 py-1.5 text-xs text-text-primary focus-visible:outline-2 focus-visible:outline-accent"
+            className="w-full rounded-md border border-border-subtle bg-surface-elevated px-2.5 py-1.5 text-xs text-text-primary cursor-pointer"
           >
             {(catalog.length > 0
               ? catalog.map((c) => c.scenario_type)
@@ -126,9 +134,11 @@ export function ScenarioControlBar() {
             type="text"
             value={targetInput}
             onChange={(e) => setTargetInput(e.target.value)}
-            placeholder={selectedMeta ? selectedMeta.default_targets.join(', ') : 'e.g. TWR-001, TWR-002'}
+            placeholder={
+              selectedMeta ? selectedMeta.default_targets.join(', ') : 'e.g. TWR-001, TWR-002'
+            }
             list="tower-id-options"
-            className="w-full rounded border border-border-subtle bg-surface-elevated px-2.5 py-1.5 text-xs font-mono text-text-primary placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-accent"
+            className="w-full rounded-md border border-border-subtle bg-surface-elevated px-2.5 py-1.5 text-xs font-mono text-text-primary placeholder:text-text-muted"
           />
           <datalist id="tower-id-options">
             {towers.map((t) => (
@@ -138,9 +148,12 @@ export function ScenarioControlBar() {
         </div>
 
         <div className="lg:col-span-2 space-y-1">
-          <label htmlFor="severity-input" className="block text-[11px] font-medium text-text-muted">
-            Severity ({severity.toFixed(2)})
-          </label>
+          <div className="flex items-center justify-between text-[11px]">
+            <label htmlFor="severity-input" className="font-medium text-text-muted">
+              Severity
+            </label>
+            <span className="font-mono tabular-nums text-text-primary">{severity.toFixed(2)}</span>
+          </div>
           <input
             id="severity-input"
             type="range"
@@ -149,7 +162,7 @@ export function ScenarioControlBar() {
             step={0.05}
             value={severity}
             onChange={(e) => setSeverity(Number(e.target.value))}
-            className="w-full accent-[#dc2626]"
+            className="w-full accent-[#e52632] cursor-pointer"
           />
         </div>
 
@@ -164,30 +177,30 @@ export function ScenarioControlBar() {
             max={200}
             value={duration}
             onChange={(e) => setDuration(Number(e.target.value))}
-            className="w-full rounded border border-border-subtle bg-surface-elevated px-2.5 py-1.5 text-xs font-mono text-text-primary focus-visible:outline-2 focus-visible:outline-accent"
+            className="w-full rounded-md border border-border-subtle bg-surface-elevated px-2.5 py-1.5 text-xs font-mono tabular-nums text-text-primary"
           />
         </div>
 
-        <div className="lg:col-span-2">
-          <button
-            type="button"
+        <div className="sm:col-span-2 lg:col-span-2">
+          <Button
+            variant="primary"
             onClick={handleInject}
             disabled={injectMutation.isPending}
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded bg-accent hover:bg-accent-hover disabled:opacity-50 px-3 py-1.5 text-xs font-medium text-white focus-visible:outline-2 focus-visible:outline-red-400"
+            className="w-full py-1.5"
           >
             <Flame className="h-3.5 w-3.5" aria-hidden="true" />
             {injectMutation.isPending ? 'Injecting...' : 'Inject Scenario'}
-          </button>
+          </Button>
         </div>
       </div>
 
       {feedback && (
         <p
           role={feedback.kind === 'err' ? 'alert' : 'status'}
-          className={`mt-2.5 text-xs rounded px-2.5 py-1.5 border ${
+          className={`mt-2.5 text-xs rounded-md px-2.5 py-1.5 border ${
             feedback.kind === 'err'
-              ? 'border-red-500/40 bg-red-500/10 text-red-300'
-              : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+              ? 'border-red-500/40 bg-red-500/10 text-red-200'
+              : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
           }`}
         >
           {feedback.text}
@@ -195,11 +208,11 @@ export function ScenarioControlBar() {
       )}
 
       {activeScenarios.length > 0 && (
-        <div className="mt-3 pt-2.5 border-t border-border-subtle flex flex-wrap gap-1.5">
+        <div className="mt-2.5 pt-2.5 border-t border-border-subtle flex flex-wrap gap-1.5">
           {activeScenarios.map((sc) => (
             <Badge
               key={sc.scenario_id}
-              className="bg-red-500/12 text-red-300 border-red-500/35 font-mono text-[10px]"
+              className="bg-red-500/12 text-red-200 border-red-500/35 font-mono text-[10px]"
             >
               {sc.scenario_type} [{sc.target_tower_ids.join(', ')}] ends T{sc.end_tick}
             </Badge>

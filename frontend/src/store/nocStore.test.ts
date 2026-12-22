@@ -102,5 +102,57 @@ describe('useNocStore state versioning and run isolation', () => {
     }
     expect(useNocStore.getState().historyPoints).toHaveLength(60)
     expect(useNocStore.getState().historyPoints[0]?.tick).toBe(16)
+    expect(useNocStore.getState().liveMetricHistory).toHaveLength(60)
+    expect(useNocStore.getState().liveMetricHistory[0]?.tick).toBe(16)
+  })
+
+  it('tracks real liveMetricHistory without fabricating entries and resets on run change', () => {
+    expect(useNocStore.getState().liveMetricHistory).toHaveLength(0)
+
+    const m1 = makeWsMsg('run-A', 10, 4)
+    m1.summary = makeSummary({
+      run_id: 'run-A',
+      state_version: 10,
+      tick: 4,
+      network_health_score: 94.5,
+      total_unserved_customers: 400,
+    })
+    useNocStore.getState().applyWsMessage(m1)
+
+    // Same tick updated with higher state_version (e.g. post-recovery apply) replaces in place
+    const m2 = makeWsMsg('run-A', 11, 4)
+    m2.summary = makeSummary({
+      run_id: 'run-A',
+      state_version: 11,
+      tick: 4,
+      network_health_score: 98.9,
+      total_unserved_customers: 0,
+    })
+    useNocStore.getState().applyWsMessage(m2)
+
+    const hist = useNocStore.getState().liveMetricHistory
+    expect(hist).toHaveLength(1)
+    expect(hist[0]?.network_health_score).toBe(98.9)
+    expect(hist[0]?.total_unserved_customers).toBe(0)
+
+    // Out-of-order stale frame is rejected and does not overwrite metric history
+    const stale = makeWsMsg('run-A', 9, 3)
+    expect(useNocStore.getState().applyWsMessage(stale)).toBe(false)
+    expect(useNocStore.getState().liveMetricHistory).toHaveLength(1)
+
+    // Run change wipes prior run sparkline history completely
+    const mNextRun = makeWsMsg('run-B', 1, 0)
+    mNextRun.summary = makeSummary({
+      run_id: 'run-B',
+      state_version: 1,
+      tick: 0,
+      network_health_score: 100.0,
+      total_unserved_customers: 0,
+    })
+    useNocStore.getState().applyWsMessage(mNextRun)
+    const nextHist = useNocStore.getState().liveMetricHistory
+    expect(nextHist).toHaveLength(1)
+    expect(nextHist[0]?.tick).toBe(0)
+    expect(nextHist[0]?.network_health_score).toBe(100.0)
   })
 })

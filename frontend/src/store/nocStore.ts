@@ -20,6 +20,17 @@ export type WsConnectionState =
 
 const MAX_HISTORY_POINTS = 60
 
+export interface LiveMetricPoint {
+  tick: number
+  state_version: number
+  network_health_score: number
+  tower_availability_pct: number
+  customer_service_availability_pct: number
+  total_served_customers: number
+  total_unserved_customers: number
+  critical_incidents: number
+}
+
 interface NocStoreState {
   activeTab: NavTab
   sidebarCollapsed: boolean
@@ -41,6 +52,7 @@ interface NocStoreState {
   activeAllocations: ActiveAllocation[]
   simulationStatus: SimulationStatus | null
   historyPoints: NetworkHistoryPoint[]
+  liveMetricHistory: LiveMetricPoint[]
 
   previewBundle: RecoveryPreviewResponse | null
   previewStrategy: 'optimized' | 'greedy'
@@ -94,6 +106,28 @@ function appendHistoryPoint(
   return next.slice(-MAX_HISTORY_POINTS)
 }
 
+function appendLiveMetricPoint(
+  prev: LiveMetricPoint[],
+  summary: NetworkSummary,
+): LiveMetricPoint[] {
+  const point: LiveMetricPoint = {
+    tick: summary.tick,
+    state_version: summary.state_version,
+    network_health_score: summary.network_health_score,
+    tower_availability_pct: summary.tower_availability_pct,
+    customer_service_availability_pct: summary.customer_service_availability_pct,
+    total_served_customers: summary.total_served_customers,
+    total_unserved_customers: summary.total_unserved_customers,
+    critical_incidents: summary.active_incidents_by_severity?.critical ?? 0,
+  }
+  const existingIdx = prev.findIndex((p) => p.tick === point.tick)
+  const next =
+    existingIdx >= 0
+      ? prev.map((p, idx) => (idx === existingIdx ? point : p))
+      : [...prev, point].sort((a, b) => a.tick - b.tick)
+  return next.slice(-MAX_HISTORY_POINTS)
+}
+
 export const useNocStore = create<NocStoreState>((set, get) => ({
   activeTab: 'overview',
   sidebarCollapsed: false,
@@ -115,6 +149,7 @@ export const useNocStore = create<NocStoreState>((set, get) => ({
   activeAllocations: [],
   simulationStatus: null,
   historyPoints: [],
+  liveMetricHistory: [],
 
   previewBundle: null,
   previewStrategy: 'optimized',
@@ -170,6 +205,12 @@ export const useNocStore = create<NocStoreState>((set, get) => ({
         ? []
         : cur.historyPoints
 
+    const nextLiveMetricHistory = msg.summary
+      ? appendLiveMetricPoint(runChanged ? [] : cur.liveMetricHistory, msg.summary)
+      : runChanged
+        ? []
+        : cur.liveMetricHistory
+
     // Clear outdated preview automatically when the simulation run changes.
     const nextPreview = runChanged ? null : cur.previewBundle
 
@@ -185,6 +226,7 @@ export const useNocStore = create<NocStoreState>((set, get) => ({
       activeAllocations:
         msg.active_allocations ?? (runChanged ? [] : cur.activeAllocations),
       historyPoints: nextHistory,
+      liveMetricHistory: nextLiveMetricHistory,
       previewBundle: nextPreview,
       selectedIncidentId: runChanged ? null : cur.selectedIncidentId,
       lastMessageAt: Date.now(),
@@ -203,6 +245,7 @@ export const useNocStore = create<NocStoreState>((set, get) => ({
       incidents: [],
       activeAllocations: [],
       historyPoints: [],
+      liveMetricHistory: [],
       previewBundle: null,
       selectedIncidentId: null,
     }),
