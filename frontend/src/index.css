@@ -1,40 +1,67 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dark enterprise NOC surfaces */
-  --color-canvas: #090d14;
-  --color-surface: #0f1623;
-  --color-surface-elevated: #151e2e;
-  --color-border-subtle: #223047;
-  --color-border-strong: #324461;
+  /* Enterprise dark-navy NOC palette */
+  --color-canvas: #080d16;
+  --color-surface: #101827;
+  --color-surface-elevated: #162033;
+  --color-surface-overlay: #0b1220;
+  --color-border-subtle: #253247;
+  --color-border-strong: #364761;
 
   /* Typography */
   --color-text-primary: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
+  --color-text-secondary: #a3b1c6;
+  --color-text-muted: #70829a;
 
-  /* Restrained telecom crimson accent (generic, no carrier branding) */
-  --color-accent: #dc2626;
-  --color-accent-hover: #b91c1c;
-  --color-accent-soft: rgba(220, 38, 38, 0.14);
+  /* Restrained telecom crimson accent (original branding, zero carrier marks) */
+  --color-accent: #e52632;
+  --color-accent-hover: #c81e28;
+  --color-accent-soft: rgba(229, 38, 50, 0.14);
 
-  /* Semantic status tokens */
+  /* Semantic status & live traffic tokens */
   --color-status-healthy: #10b981;
   --color-status-degraded: #f59e0b;
   --color-status-congested: #f97316;
   --color-status-outage: #ef4444;
-  --color-status-info: #38bdf8;
+  --color-status-info: #22d3ee;
+  --color-live-traffic: #06b6d4;
+  --color-live-traffic-bright: #22d3ee;
 
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Offline-safe font stacks */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Restrained shadows */
+  --shadow-card: 0 1px 2px rgba(2, 6, 15, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.015);
+  --shadow-elevated: 0 8px 24px rgba(2, 6, 15, 0.55);
+  --shadow-drawer: -12px 0 36px rgba(2, 6, 15, 0.6);
 }
 
 :root {
   color-scheme: dark;
+  --noc-canvas: #080d16;
+  --noc-surface: #101827;
+  --noc-surface-elevated: #162033;
+  --noc-surface-overlay: #0b1220;
+  --noc-border-subtle: #253247;
+  --noc-border-strong: #364761;
+  --noc-accent: #e52632;
+  --noc-live-cyan: #22d3ee;
+  --noc-healthy: #10b981;
+  --noc-warning: #f59e0b;
+  --noc-congested: #f97316;
+  --noc-critical: #ef4444;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -42,9 +69,142 @@ body {
   background-color: var(--color-canvas);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
   min-height: 100vh;
+}
+
+/* Consistent accessible keyboard focus ring across interactive controls */
+:where(a, button, input, select, textarea, [role="button"]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Subtle dark-navy scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c3c56 #0b1220;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0b1220;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #2c3c56;
+  border-radius: 9999px;
+  border: 2px solid #0b1220;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #3f5375;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.noc-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.noc-drawer-shadow {
+  box-shadow: var(--shadow-drawer);
+}
+
+/* Reusable animated flow utility for Phase 9C offload/recovery overlays */
+@keyframes noc-dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.noc-flow-animated {
+  animation: noc-dash-flow 1.4s linear infinite;
+}
+
+.react-flow__edge.noc-flow-animated .react-flow__edge-path {
+  animation: noc-dash-flow 1.25s linear infinite;
+}
+
+/* Keep React Flow zone hulls/coverage rings cleanly above grid and below edges/nodes */
+.react-flow__viewport {
+  isolation: isolate;
+}
+
+.noc-topology-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.react-flow__edges {
+  z-index: 1 !important;
+}
+
+.react-flow__nodes {
+  z-index: 2 !important;
+}
+
+.react-flow__edgelabel-renderer {
+  z-index: 3 !important;
+}
+
+/* Dark-navy React Flow controls matching enterprise NOC theme */
+.react-flow__controls.noc-flow-controls {
+  background-color: #101827;
+  border: 1px solid #253247;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(2, 6, 15, 0.5);
+  overflow: hidden;
+}
+
+.react-flow__controls.noc-flow-controls .react-flow__controls-button {
+  background-color: #101827;
+  border-bottom: 1px solid #253247;
+  color: #a3b1c6;
+  fill: #a3b1c6;
+  width: 28px;
+  height: 28px;
+}
+
+.react-flow__controls.noc-flow-controls .react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.react-flow__controls.noc-flow-controls .react-flow__controls-button:hover {
+  background-color: #162033;
+  color: #f1f5f9;
+  fill: #f1f5f9;
+}
+
+.react-flow__controls.noc-flow-controls .react-flow__controls-button svg {
+  max-width: 13px;
+  max-height: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .noc-flow-animated,
+  .react-flow__edge.noc-flow-animated .react-flow__edge-path {
+    animation: none !important;
+  }
 }

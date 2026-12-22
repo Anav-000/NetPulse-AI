@@ -13,10 +13,10 @@
 ## 2. Five-Minute Live Demo Script
 
 1. **0:00–0:45 — Overview & Architecture (Healthy State):**
-   - Point out the **`Simulated Digital Twin`** badge and **`Live`** WebSocket indicator.
-   - Show the 30 towers across 5 metro zones (`Core CBD`, `Tech Corridor`, `Dense Residential`, `Transit Ring`, `Suburban Edge`) and live Recharts telemetry streams.
+   - Point out the **`Simulated Digital Twin`** badge, **`Live`** WebSocket indicator, sticky sidebar, and **`Tick`** counter.
+   - Show the 6 live KPI sparkline cards and the 30-tower topology directly below with custom SVG tower icons and 5 synthetic metro zone hulls. Optionally toggle **`Rings`** to show illustrative coverage rings (explicitly noting they are *not* RF propagation predictions) and filter by search/zone/status.
    - Mention the explicit separation of **Tower Availability** vs **Customer Service Availability**.
-   - Click any tower (e.g. `TWR-001`) to show exact customer accounting vs synthetic RF/transport KPIs.
+   - Click any tower (e.g. `TWR-001`) to show the `85%` safe-capacity utilization bar, exact customer accounting, recent-history sparklines, clickable neighbors, and synthetic RF/transport KPIs.
 
 2. **0:45–1:45 — Inject Multi-Tower Failure:**
    - Select **Multi-Tower Failure** (`TWR-001, TWR-002`, severity `0.95–1.0`, duration `20` ticks) and click **Inject Scenario**.
@@ -24,22 +24,23 @@
    - Click offline `TWR-001` to show unavailable KPIs rendered strictly as **`N/A`**, not misleading zeros.
 
 3. **1:45–2:30 — Incident Intelligence (Root Cause & Impact):**
-   - Open **Incidents**, click a Critical (`P1`) row.
-   - Highlight the **`Probable — Unconfirmed`** badge, structured KPI evidence, neighbor topology summary, customer impact split (`disconnected` vs `est. degraded`), and transparent severity score (`0–100`, where ML anomaly flags alone contribute `0` points).
+   - Open **Incidents**, point out the proportional **Active Severity Distribution** bar (`P1`–`P4`) and distinct `Active` / `Recovered` / `Resolved` badges, then click a Critical (`P1`) row.
+   - Highlight the **`Probable — Unconfirmed`** badge, heuristic rule-match score bar, recorded milestone lifecycle timeline, structured KPI evidence (`obs`/`thr`), neighbor topology summary, customer impact split (`disconnected` vs `est. degraded`), and transparent severity score factor bars (`0–100`, where ML anomaly flags alone contribute `0` points).
 
 4. **2:30–4:00 — Self-Healing Recovery (Primary Differentiator):**
-   - Open **Self-Healing**. Follow the operator-safe workflow:
+   - Open **Self-Healing**. Follow the visual 4-step operator-safe stepper:
      1. Click **1. Pause Simulation** (explain *why*: prevents state drift between preview and apply!).
      2. Click **2. Generate Preview** (non-mutating, stamped with `run_id`, `state_version`, `plan_id`).
-     3. Compare **Optimized (HiGHS MILP)** vs **Greedy Baseline** side by side — show the green dashed transfer overlay, transfer table, and modeled allocation cost (not monetary savings!).
+     3. Compare **Optimized (HiGHS MILP)** vs **Greedy Baseline** side by side — show **Unserved & Degraded** + **Modeled Cost & Peak Utilization** charts, emerald dotted **projected** transfer overlay vs cyan long-dash **applied** offload paths, transfer table with `85%` utilization bars, and modeled allocation cost (not financial savings!).
      4. Point out residual unserved demand if neighbors lack safe `<85%` headroom, and note offline towers stay offline (`tower_availability < 100%`) even when customers are restored (`customer_availability` rises!).
-     5. Click **3. Apply Optimized** → show the verified banner + persisted SQLite audit row → **4. Resume Simulation**.
+     5. Click **3. Apply Optimized** → show the emerald **`Applied — live state updated`** badge (no stale contradiction), visible 30-tower post-apply cyan overlay, and persisted SQLite audit row → **4. Resume Simulation**.
 
 5. **4:00–5:00 — ML & Honest Benchmarking:**
    - Open **ML & Benchmarks**.
    - Show **Active-Tower-Only** vs **Hybrid (incl. Heartbeat)** metrics so interviewers see you deliberately refused to inflate ML F1 with trivial dead towers.
    - Point out **where the threshold baseline beats Isolation Forest** (higher PR-AUC `0.9764` vs `0.8778`, higher `signal_interference` recall, faster inference).
-   - Walk through the **4-node shared-capacity contention experiment** (`200/200` MILP vs `120/200` Greedy with `80` stranded).
+   - Walk through the inline **4-node shared-capacity contention SVG diagram** (`200/200` MILP vs `120/200` Greedy with `80` stranded) and toggle benchmark seeds (`Seed 42`, `Seed 77`, `Seed 123`, `All (36)`).
+   - Note that ROC-AUC / PR-AUC are shown strictly as verified **scalar metrics only** (no fabricated curves).
 
 ---
 

@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import {
   Area,
   AreaChart,
@@ -11,12 +12,32 @@ import {
   YAxis,
 } from 'recharts'
 import type { NetworkHistoryPoint } from '../../types/api'
+import { NOC_TOOLTIP_STYLE, formatNum } from '../../utils/format'
 import { EmptyState, Panel } from '../ui/Primitives'
 
 export function LiveTelemetryCharts({ points }: { points: NetworkHistoryPoint[] }) {
+  const chartData = useMemo(
+    () =>
+      points.map((p) => ({
+        tick: `T${p.tick}`,
+        demand: p.total_native_demand,
+        served: p.total_served_users,
+        unserved: p.total_unserved_users,
+        latency: p.avg_latency_ms,
+        loss: p.avg_packet_loss_pct,
+        utilPct: Number((p.avg_utilization * 100).toFixed(1)),
+      })),
+    [points],
+  )
+
+  const hasUnservedGap = useMemo(
+    () => points.some((p) => p.total_unserved_users > 0),
+    [points],
+  )
+
   if (points.length === 0) {
     return (
-      <Panel title="Live Telemetry Trends" subtitle="Network-wide synthetic time series">
+      <Panel compact title="Live Telemetry Trends" subtitle="Network-wide synthetic time series">
         <EmptyState
           title="Awaiting telemetry history"
           description="Live charts populate automatically as ticks arrive from the simulation stream."
@@ -25,44 +46,48 @@ export function LiveTelemetryCharts({ points }: { points: NetworkHistoryPoint[] 
     )
   }
 
-  const chartData = points.map((p) => ({
-    tick: `T${p.tick}`,
-    demand: p.total_native_demand,
-    served: p.total_served_users,
-    unserved: p.total_unserved_users,
-    latency: p.avg_latency_ms,
-    loss: p.avg_packet_loss_pct,
-    utilPct: Number((p.avg_utilization * 100).toFixed(1)),
-  }))
-
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <Panel
+        compact
         title="Demand vs Served Customers"
-        subtitle="Exact offered demand vs actually carried users (synthetic)"
+        subtitle="Exact offered customer demand vs carried users (synthetic model)"
       >
-        <div className="h-56 w-full">
+        <div className="h-60 w-full min-w-0">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-              <CartesianGrid stroke="#1e293b" strokeDasharray="3 3" />
-              <XAxis dataKey="tick" stroke="#64748b" fontSize={11} />
-              <YAxis stroke="#64748b" fontSize={11} width={52} />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: '#0f1623',
-                  borderColor: '#324461',
-                  fontSize: 12,
-                  color: '#f1f5f9',
-                }}
+            <AreaChart data={chartData} margin={{ top: 10, right: 12, left: 4, bottom: 2 }}>
+              <CartesianGrid stroke="#1d2a3f" strokeDasharray="3 3" vertical={false} />
+              <XAxis
+                dataKey="tick"
+                stroke="#70829a"
+                fontSize={10}
+                tickLine={false}
+                minTickGap={22}
               />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
+              <YAxis
+                stroke="#70829a"
+                fontSize={10}
+                tickLine={false}
+                axisLine={false}
+                width={52}
+                tickFormatter={(v: number) => formatNum(v)}
+              />
+              <Tooltip
+                contentStyle={NOC_TOOLTIP_STYLE}
+                labelStyle={{ color: '#a3b1c6', fontFamily: 'monospace', marginBottom: 4 }}
+                formatter={(val, name) => [
+                  typeof val === 'number' ? formatNum(val) : String(val ?? 'N/A'),
+                  String(name ?? ''),
+                ]}
+              />
+              <Legend wrapperStyle={{ fontSize: 11, paddingTop: 6 }} />
               <Area
                 type="monotone"
                 dataKey="demand"
                 name="Native Demand"
-                stroke="#38bdf8"
-                fill="rgba(56,189,248,0.12)"
-                strokeWidth={1.8}
+                stroke="#22d3ee"
+                fill="rgba(34, 211, 238, 0.14)"
+                strokeWidth={2}
                 isAnimationActive={false}
               />
               <Area
@@ -70,50 +95,82 @@ export function LiveTelemetryCharts({ points }: { points: NetworkHistoryPoint[] 
                 dataKey="served"
                 name="Served Users"
                 stroke="#10b981"
-                fill="rgba(16,185,129,0.14)"
-                strokeWidth={1.8}
+                fill="rgba(16, 185, 129, 0.16)"
+                strokeWidth={2}
                 isAnimationActive={false}
               />
+              {hasUnservedGap && (
+                <Area
+                  type="monotone"
+                  dataKey="unserved"
+                  name="Unserved Gap"
+                  stroke="#ef4444"
+                  fill="rgba(239, 68, 68, 0.22)"
+                  strokeWidth={1.6}
+                  strokeDasharray="4 3"
+                  isAnimationActive={false}
+                />
+              )}
             </AreaChart>
           </ResponsiveContainer>
         </div>
       </Panel>
 
       <Panel
+        compact
         title="Latency & Packet Loss Trends"
-        subtitle="Active-tower mean latency (ms) and packet loss (%)"
+        subtitle="Active-tower mean latency (ms) and packet loss (%) — outages excluded"
       >
-        <div className="h-56 w-full">
+        <div className="h-60 w-full min-w-0">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-              <CartesianGrid stroke="#1e293b" strokeDasharray="3 3" />
-              <XAxis dataKey="tick" stroke="#64748b" fontSize={11} />
-              <YAxis yAxisId="lat" stroke="#64748b" fontSize={11} width={44} unit="ms" />
+            <LineChart data={chartData} margin={{ top: 10, right: 8, left: 0, bottom: 2 }}>
+              <CartesianGrid stroke="#1d2a3f" strokeDasharray="3 3" vertical={false} />
+              <XAxis
+                dataKey="tick"
+                stroke="#70829a"
+                fontSize={10}
+                tickLine={false}
+                minTickGap={22}
+              />
+              <YAxis
+                yAxisId="lat"
+                stroke="#f59e0b"
+                fontSize={10}
+                tickLine={false}
+                axisLine={false}
+                width={44}
+                unit="ms"
+              />
               <YAxis
                 yAxisId="loss"
                 orientation="right"
-                stroke="#64748b"
-                fontSize={11}
+                stroke="#ef4444"
+                fontSize={10}
+                tickLine={false}
+                axisLine={false}
                 width={42}
                 unit="%"
               />
               <Tooltip
-                contentStyle={{
-                  backgroundColor: '#0f1623',
-                  borderColor: '#324461',
-                  fontSize: 12,
-                  color: '#f1f5f9',
+                contentStyle={NOC_TOOLTIP_STYLE}
+                labelStyle={{ color: '#a3b1c6', fontFamily: 'monospace', marginBottom: 4 }}
+                formatter={(val, name) => {
+                  if (val === null || val === undefined) return ['N/A', String(name ?? '')]
+                  const num = Number(val)
+                  if (String(name).includes('Latency')) return [`${num.toFixed(1)} ms`, String(name)]
+                  return [`${num.toFixed(2)}%`, String(name)]
                 }}
               />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
+              <Legend wrapperStyle={{ fontSize: 11, paddingTop: 6 }} />
               <Line
                 yAxisId="lat"
                 type="monotone"
                 dataKey="latency"
                 name="Avg Latency (ms)"
                 stroke="#f59e0b"
-                strokeWidth={1.8}
+                strokeWidth={2}
                 dot={false}
+                connectNulls={false}
                 isAnimationActive={false}
               />
               <Line
@@ -122,8 +179,9 @@ export function LiveTelemetryCharts({ points }: { points: NetworkHistoryPoint[] 
                 dataKey="loss"
                 name="Avg Loss (%)"
                 stroke="#ef4444"
-                strokeWidth={1.8}
+                strokeWidth={2}
                 dot={false}
+                connectNulls={false}
                 isAnimationActive={false}
               />
             </LineChart>
